@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The iOS Release workflow writes this file from the staging and production GitHub
+	     Environments. App Store installs always use "production"; TestFlight, App Review and Xcode
+	     builds start on SANDBOX_DEFAULT_ENVIRONMENT and testers can switch in Settings. -->
+	<key>SANDBOX_DEFAULT_ENVIRONMENT</key>
+	<string>staging</string>
+	<key>production</key>
+	<dict>
+		<!-- CDK output ApiUrl of UniDictionary-production, without the trailing slash. -->
+		<key>API_URL</key>
+		<string></string>
+		<!-- Region of the user pool (the part of UserPoolId before "_"). -->
+		<key>COGNITO_REGION</key>
+		<string>us-east-1</string>
+		<!-- CDK output UserPoolClientId. Empty hides accounts. -->
+		<key>COGNITO_CLIENT_ID</key>
+		<string></string>
+	</dict>
+	<key>staging</key>
+	<dict>
+		<key>API_URL</key>
+		<string></string>
+		<key>COGNITO_REGION</key>
+		<string>us-east-1</string>
+		<key>COGNITO_CLIENT_ID</key>
+		<string></string>
+	</dict>
+	<!-- App Store Connect product ids (subscription group "Uni-Dictionary Pro"); same in both environments. -->
+	<key>PRODUCT_ID_MONTHLY</key>
+	<string>com.unidictionary.pro.monthly</string>
+	<key>PRODUCT_ID_YEARLY</key>
+	<string>com.unidictionary.pro.yearly</string>
+	<!-- Links shown on the paywall and in Settings. -->
+	<key>PRIVACY_URL</key>
+	<string>https://www.uni-dictionary.com/privacy</string>
+	<key>SUPPORT_URL</key>
+	<string>https://www.uni-dictionary.com</string>
+</dict>
+</plist>

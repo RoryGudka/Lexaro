@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -41,10 +42,12 @@ yarn-error.log*
 next-env.d.ts
 
 .codegen
-node_modules/
 dist/
-.env
 
-# Auto-deploy logs
-backend/logs/
-backend/auto-deploy.log
+# CDK
+infra/cdk.out/
+# Deploy script outputs
+infra/cdk-outputs.*.json
+*.p8
+*.p12
+*.mobileprovision

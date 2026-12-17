@@ -1,13 +1,42 @@
 import "@/_styles/globals.css";
 
-import AmplifyConfigure from "@/_components/AmplifyConfigure";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Inter, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
+
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import Providers from "@/_components/Providers";
 import Script from "next/script";
 
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+
+const fraunces = Fraunces({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-fraunces",
+  axes: ["opsz"],
+});
+
+const notoSansJP = Noto_Sans_JP({
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
+  variable: "--font-noto-sans-jp",
+});
+
+const notoSerifJP = Noto_Serif_JP({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+  preload: false,
+  variable: "--font-noto-serif-jp",
+});
+
+const isProduction = process.env.NEXT_PUBLIC_ENVIRONMENT === "production";
+
 export const metadata: Metadata = {
   title: `Uni-Dictionary`,
-  description: `Uni-Dictionary is an AI powered universal dictionary for learning foreign languages`,
+  description: `Look up any word, phrase or sentence in the language you are learning. Clear definitions, natural examples and word-by-word breakdowns, powered by Claude.`,
   keywords: [
     "dictionary",
     "language learning",
@@ -20,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Uni-Dictionary",
     description:
-      "Uni-Dictionary is an AI powered universal dictionary for learning foreign languages",
+      "Look up any word, phrase or sentence in the language you are learning. Clear definitions, natural examples and word-by-word breakdowns, powered by Claude.",
     type: "website",
     locale: "en_US",
     siteName: "Uni-Dictionary",
@@ -31,21 +60,16 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Uni-Dictionary",
     description:
-      "Uni-Dictionary is an AI powered universal dictionary for learning foreign languages",
+      "Look up any word, phrase or sentence in the language you are learning. Clear definitions, natural examples and word-by-word breakdowns, powered by Claude.",
     creator: "@rorygudka",
   },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-    userScalable: false,
-  },
+  // Only production is indexed; staging (and local) tell crawlers to stay away.
   robots: {
-    index: true,
-    follow: true,
+    index: isProduction,
+    follow: isProduction,
     googleBot: {
-      index: true,
-      follow: true,
+      index: isProduction,
+      follow: isProduction,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -60,11 +84,19 @@ export const metadata: Metadata = {
     apple: "/icons/icon-512x512.png",
     shortcut: "/icons/icon-512x512.png",
   },
-  themeColor: "#2563eb",
   applicationName: "Uni-Dictionary",
   generator: "Next.js",
   referrer: "origin-when-cross-origin",
   category: "education",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#141311" },
+  ],
 };
 
 export default function RootLayout({
@@ -73,10 +105,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        {/* Only configure google analytics for production */}
-        {process.env.GA_MEASUREMENT_ID && (
+    <html
+      lang="en"
+      className={`${inter.variable} ${fraunces.variable} ${notoSansJP.variable} ${notoSerifJP.variable}`}
+      suppressHydrationWarning
+    >
+      <body suppressHydrationWarning>
+        <InitColorSchemeScript attribute="class" />
+          <AppRouterCacheProvider>
+            <Providers>{children}</Providers>
+          </AppRouterCacheProvider>
+        {/* next/script hoists these; a manual <head> makes MUI's injected CSS fail hydration. */}
+        {isProduction && process.env.GA_MEASUREMENT_ID ? (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${process.env.GA_MEASUREMENT_ID}`}
@@ -91,18 +131,7 @@ export default function RootLayout({
               `}
             </Script>
           </>
-        )}
-
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>
-        <AmplifyConfigure />
-        <Providers>{children}</Providers>
+        ) : null}
       </body>
     </html>
   );

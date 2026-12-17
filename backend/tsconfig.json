@@ -1,23 +1,18 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
+    "target": "ES2022",
     "module": "ESNext",
-    "moduleResolution": "Node",
-    "outDir": "./dist",
-    "rootDir": "./src",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023"],
+    "types": ["node", "aws-lambda"],
     "strict": true,
+    "noEmit": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "baseUrl": "src",
-    "paths": {
-      "@/*": ["./*"]
-    }
-  },
-  "tsc-alias": {
-    "resolveFullPaths": true,
-    "verbose": false
+    "isolatedModules": true,
+    "noUncheckedIndexedAccess": true
   },
   "include": ["src/**/*"]
 }

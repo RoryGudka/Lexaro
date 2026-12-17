@@ -1,0 +1,201 @@
+# Tests the API, then deploys a stage with infra/scripts/deploy.mjs (the same script you can run
+# locally), including the app secret values.
+#
+# - Push to the staging branch touching backend/ or infra/     -> deploys "staging".
+# - Push to the production branch touching backend/ or infra/  -> deploys "production".
+#     (release: git push origin staging:production)
+# - Run workflow (Actions tab)                        -> deploys the stage you pick.
+#
+# One GitHub Environment per stage (Settings -> Environments: "staging", "production"). Add
+# required reviewers / branch rules on "production" if you want an approval gate. Each environment
+# holds the same names with that stage's values:
+#
+# Secrets
+#   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY   IAM user that can deploy CDK (skip if using AWS_ROLE_ARN)
+#   ANTHROPIC_API_KEY
+#   APPLE_APP_STORE_PRIVATE_KEY                App Store Connect In-App Purchase key (.p8 contents)
+#   GOOGLE_CLIENT_SECRET                       optional, with GOOGLE_CLIENT_ID
+#   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET   optional
+#   Empty/missing secrets leave the stored value unchanged.
+#
+# Variables
+#   AWS_REGION (required), AWS_ACCOUNT_ID (recommended guard), AWS_ROLE_ARN (optional OIDC role
+#   instead of access keys; trust token.actions.githubusercontent.com for this repo)
+#   ALLOWED_ORIGINS, GOOGLE_CLIENT_ID, AUTH_DOMAIN_PREFIX, BUDGET_ALERT_EMAIL, MONTHLY_BUDGET_USD,
+#   RESERVED_CONCURRENCY
+#   APPLE_BUNDLE_ID, APPLE_APP_APPLE_ID, APPLE_APP_STORE_ENVIRONMENT, APPLE_APP_STORE_ISSUER_ID,
+#   APPLE_APP_STORE_KEY_ID
+#   CLAUDE_MODEL, LIMIT_* / RATE_LIMIT_* / SEARCH_COST_USD, STRIPE_PRICE_ID_MONTHLY, STRIPE_PRICE_ID_YEARLY
+#   Unset variables fall back to infra/cdk.json and the backend defaults.
+
+name: Infra Deploy
+
+on:
+  push:
+    branches: [staging, production]
+    paths:
+      - "backend/**"
+      - "infra/**"
+      - ".github/workflows/infra-deploy.yml"
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: Stage to deploy
+        type: choice
+        options: [staging, production]
+        default: staging
+      bootstrap:
+        description: Run `cdk bootstrap` first (once per account/region)
+        type: boolean
+        default: false
+      secrets_only:
+        description: Only update the app secret values (no stack deploy)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write # for AWS_ROLE_ARN (OIDC)
+
+concurrency:
+  group: infra-deploy-${{ inputs.stage || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  deploy:
+    name: Deploy ${{ inputs.stage || github.ref_name }}
+    needs: test
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.stage || github.ref_name }}
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            infra/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          npm ci --prefix ../backend
+          npm ci
+
+      - name: Type-check CDK app
+        run: npx tsc --noEmit
+
+      - name: Configure AWS credentials (OIDC role)
+        if: ${{ vars.AWS_ROLE_ARN != '' }}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Configure AWS credentials (access keys)
+        if: ${{ vars.AWS_ROLE_ARN == '' }}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Deploy
+        run: |
+          args=(--stage "$STAGE")
+          if [[ "$BOOTSTRAP" == "true" ]]; then args+=(--bootstrap); fi
+          if [[ "$SECRETS_ONLY" == "true" ]]; then args+=(--secrets-only); fi
+          node scripts/deploy.mjs "${args[@]}"
+        env:
+          STAGE: ${{ inputs.stage || github.ref_name }}
+          BOOTSTRAP: ${{ inputs.bootstrap || 'false' }}
+          SECRETS_ONLY: ${{ inputs.secrets_only || 'false' }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          AWS_ACCOUNT_ID: ${{ vars.AWS_ACCOUNT_ID }}
+          # Stack config
+          ALLOWED_ORIGINS: ${{ vars.ALLOWED_ORIGINS }}
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          AUTH_DOMAIN_PREFIX: ${{ vars.AUTH_DOMAIN_PREFIX }}
+          BUDGET_ALERT_EMAIL: ${{ vars.BUDGET_ALERT_EMAIL }}
+          MONTHLY_BUDGET_USD: ${{ vars.MONTHLY_BUDGET_USD }}
+          RESERVED_CONCURRENCY: ${{ vars.RESERVED_CONCURRENCY }}
+          APPLE_BUNDLE_ID: ${{ vars.APPLE_BUNDLE_ID }}
+          APPLE_APP_APPLE_ID: ${{ vars.APPLE_APP_APPLE_ID }}
+          APPLE_APP_STORE_ENVIRONMENT: ${{ vars.APPLE_APP_STORE_ENVIRONMENT }}
+          APPLE_APP_STORE_ISSUER_ID: ${{ vars.APPLE_APP_STORE_ISSUER_ID }}
+          APPLE_APP_STORE_KEY_ID: ${{ vars.APPLE_APP_STORE_KEY_ID }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          SEARCH_COST_USD: ${{ vars.SEARCH_COST_USD }}
+          LIMIT_WEEKLY_GLOBAL_USD: ${{ vars.LIMIT_WEEKLY_GLOBAL_USD }}
+          LIMIT_ANON_WEEKLY_SHARE: ${{ vars.LIMIT_ANON_WEEKLY_SHARE }}
+          LIMIT_WEEKLY_PRO_GLOBAL_USD: ${{ vars.LIMIT_WEEKLY_PRO_GLOBAL_USD }}
+          LIMIT_DAILY_ANON_USD: ${{ vars.LIMIT_DAILY_ANON_USD }}
+          LIMIT_DAILY_USER_USD: ${{ vars.LIMIT_DAILY_USER_USD }}
+          LIMIT_DAILY_PRO_USD: ${{ vars.LIMIT_DAILY_PRO_USD }}
+          LIMIT_MONTHLY_PRO_USD: ${{ vars.LIMIT_MONTHLY_PRO_USD }}
+          RATE_LIMIT_ANON_PER_MINUTE: ${{ vars.RATE_LIMIT_ANON_PER_MINUTE }}
+          RATE_LIMIT_USER_PER_MINUTE: ${{ vars.RATE_LIMIT_USER_PER_MINUTE }}
+          RATE_LIMIT_PRO_PER_MINUTE: ${{ vars.RATE_LIMIT_PRO_PER_MINUTE }}
+          STRIPE_PRICE_ID_MONTHLY: ${{ vars.STRIPE_PRICE_ID_MONTHLY }}
+          STRIPE_PRICE_ID_YEARLY: ${{ vars.STRIPE_PRICE_ID_YEARLY }}
+          # Secrets (merged into uni-dictionary/<stage>/app)
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          APPLE_APP_STORE_PRIVATE_KEY: ${{ secrets.APPLE_APP_STORE_PRIVATE_KEY }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+
+      - name: Summary
+        if: success()
+        env:
+          STAGE: ${{ inputs.stage || github.ref_name }}
+        run: |
+          file="cdk-outputs.$STAGE.json"
+          [[ -f "$file" ]] || exit 0
+          python3 - "$file" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, os, sys
+          outputs = next(iter(json.load(open(sys.argv[1])).values()), {})
+          stage = os.environ["STAGE"]
+          api = outputs.get("ApiUrl", "").rstrip("/")
+          print(f"### {stage} outputs")
+          print()
+          print("| Output | Value |")
+          print("|---|---|")
+          for key, value in outputs.items():
+              print(f"| {key} | `{value}` |")
+          print()
+          print(f"**Vercel ({stage} project) environment variables**")
+          print()
+          print("```")
+          print(f"NEXT_PUBLIC_API_URL={api}")
+          print(f"NEXT_PUBLIC_COGNITO_USER_POOL_ID={outputs.get('UserPoolId', '')}")
+          print(f"NEXT_PUBLIC_COGNITO_CLIENT_ID={outputs.get('UserPoolClientId', '')}")
+          print(f"NEXT_PUBLIC_COGNITO_DOMAIN={outputs.get('AuthDomain', '')}")
+          print(f"NEXT_PUBLIC_ENVIRONMENT={stage}")
+          print("```")
+          if outputs.get("AppleNotificationUrl"):
+              which = "Production" if stage == "production" else "Sandbox"
+              print()
+              print(f"App Store Connect > App Store Server Notifications > **{which} Server URL** (Version 2): `{outputs['AppleNotificationUrl']}`")
+          PY
