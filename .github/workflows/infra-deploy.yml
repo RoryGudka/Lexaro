@@ -159,7 +159,7 @@ jobs:
           RATE_LIMIT_PRO_PER_MINUTE: ${{ vars.RATE_LIMIT_PRO_PER_MINUTE }}
           STRIPE_PRICE_ID_MONTHLY: ${{ vars.STRIPE_PRICE_ID_MONTHLY }}
           STRIPE_PRICE_ID_YEARLY: ${{ vars.STRIPE_PRICE_ID_YEARLY }}
-          # Secrets (merged into uni-dictionary/<stage>/app)
+          # Secrets (merged into lexaro/<stage>/app)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           APPLE_APP_STORE_PRIVATE_KEY: ${{ secrets.APPLE_APP_STORE_PRIVATE_KEY }}

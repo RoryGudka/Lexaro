@@ -1,8 +1,8 @@
-# Uni-Dictionary for iOS
+# Lexaro for iOS
 
 Native SwiftUI app (iPhone + iPad, iOS 17+) with feature parity with the web app: streaming
 dictionary lookups, sentence breakdowns, follow-up chat, text-to-speech, a local library,
-optional Cognito accounts and a StoreKit 2 **Uni-Dictionary Pro** subscription.
+optional Cognito accounts and a StoreKit 2 **Lexaro Pro** subscription.
 No third-party dependencies. Contract: [`docs/SPEC-ios-pro-i18n.md`](../docs/SPEC-ios-pro-i18n.md)
 and [`backend/src/contract.ts`](../backend/src/contract.ts).
 
@@ -15,14 +15,14 @@ Localizations lists all 14 locales (add any missing one there; the catalogs alre
 ```bash
 brew install xcodegen
 cd ios
-cp UniDictionary/Config/Config.plist.example UniDictionary/Config/Config.plist
+cp Lexaro/Config/Config.plist.example Lexaro/Config/Config.plist
 # fill in API_URL (CDK output ApiUrl, no trailing slash), COGNITO_REGION, COGNITO_CLIENT_ID
 xcodegen generate
-open UniDictionary.xcodeproj
+open Lexaro.xcodeproj
 ```
 
 Set your signing team (Signing & Capabilities, or `DEVELOPMENT_TEAM` in `project.yml`), then run.
-`Config.plist` and the generated `UniDictionary.xcodeproj` are git-ignored; re-run
+`Config.plist` and the generated `Lexaro.xcodeproj` are git-ignored; re-run
 `xcodegen generate` after adding or removing files.
 
 Notes:
@@ -31,7 +31,7 @@ Notes:
 - The local API (`http://localhost:8787`) works from the Simulator; plain HTTP to other hosts would
   need an App Transport Security exception.
 - The app icon set has a single 1024 × 1024 slot and **no image yet**: add
-  `UniDictionary/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png` and reference it as
+  `Lexaro/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png` and reference it as
   `"filename"` in that folder's `Contents.json` before archiving.
 
 ## Project layout
@@ -39,9 +39,9 @@ Notes:
 ```
 ios/
   project.yml                 XcodeGen spec (targets, Info.plist keys, schemes)
-  Uni-Dictionary.storekit     Local StoreKit configuration (scheme "UniDictionary")
+  Lexaro.storekit     Local StoreKit configuration (scheme "Lexaro")
   scripts/check_strings.py    String Catalog validator
-  UniDictionary/
+  Lexaro/
     App/            entry point, AppServices (model graph), Router
     Config/         AppConfig + Config.plist(.example)
     Models/         Contract.swift (wire types), LookupResult (lenient partial-JSON model)
@@ -78,8 +78,8 @@ and that every `L("…")` key used in Swift exists with the right number of argu
 
 ## Subscriptions (StoreKit 2)
 
-- Products: `com.unidictionary.pro.monthly` ($8.99) and `com.unidictionary.pro.yearly` ($69.99,
-  1-week free trial), group "Uni-Dictionary Pro".
+- Products: `com.lexaro.pro.monthly` ($8.99) and `com.lexaro.pro.yearly` ($69.99,
+  1-week free trial), group "Lexaro Pro".
 - Purchasing requires sign-in. The purchase passes `appAccountToken` = the Cognito `sub`.
 - Each verified transaction is POSTed to `/v1/subscriptions/apple` and **finished only after the
   server accepts it** (or rejects it with `CONFLICT`, i.e. it belongs to another account).
@@ -89,20 +89,20 @@ and that every `L("…")` key used in Swift exists with the right number of argu
 
 ### Testing
 
-- **Scheme `UniDictionary`** uses `Uni-Dictionary.storekit` (Xcode's local StoreKit environment):
+- **Scheme `Lexaro`** uses `Lexaro.storekit` (Xcode's local StoreKit environment):
   good for paywall UI, prices, trial eligibility, cancel/pending/failure states (Debug → StoreKit →
   Manage Transactions). Locally signed transactions can't be verified by the server, so a purchase
   there ends with "couldn't confirm" unless the backend accepts Xcode-signed transactions.
-- **Scheme `UniDictionary-Sandbox`** has no StoreKit configuration: purchases go to the App Store
+- **Scheme `Lexaro-Sandbox`** has no StoreKit configuration: purchases go to the App Store
   sandbox (sign in with a Sandbox Apple Account under Settings → App Store) and are verified end to
   end by the backend. TestFlight builds also use the sandbox.
 
 ## App Store Connect checklist
 
-1. **App record**: bundle id `com.unidictionary.app`; note the Apple ID (numeric) for the backend's
+1. **App record**: bundle id `com.lexaro.app`; note the Apple ID (numeric) for the backend's
    `APPLE_APP_APPLE_ID`.
-2. **Subscription group** "Uni-Dictionary Pro" with two auto-renewable subscriptions at the same
-   level: `com.unidictionary.pro.monthly` ($8.99, 1 month) and `com.unidictionary.pro.yearly`
+2. **Subscription group** "Lexaro Pro" with two auto-renewable subscriptions at the same
+   level: `com.lexaro.pro.monthly` ($8.99, 1 month) and `com.lexaro.pro.yearly`
    ($69.99, 1 year). Add display names/descriptions (at least English) and a review screenshot of
    the paywall for each.
 3. **Introductory offer** on the yearly product: Free trial, 1 week, all territories.
@@ -135,6 +135,6 @@ One-time setup (the workflow header lists every name):
 1. **Repository variables:** `APPLE_TEAM_ID`, `APP_STORE_CONNECT_KEY_ID` and `APP_STORE_CONNECT_ISSUER_ID`. The API URLs and Cognito client IDs come from the stacks automatically.
 2. **Secret `APP_STORE_CONNECT_API_KEY`:** the `.p8` of an App Store Connect **API** key with the App Manager role (Users and Access → Integrations → App Store Connect API). This is not the In-App Purchase key the server uses.
 3. **Secrets `IOS_DISTRIBUTION_CERTIFICATE_P12` and `IOS_DISTRIBUTION_CERTIFICATE_PASSWORD`:** export your Apple Distribution certificate from Keychain Access as a `.p12`, then run `base64 -i dist.p12 | pbcopy`.
-4. The app record with the bundle ID must exist in App Store Connect. The workflow creates or refreshes the "Uni-Dictionary AppStore" provisioning profile itself.
+4. The app record with the bundle ID must exist in App Store Connect. The workflow creates or refreshes the "Lexaro AppStore" provisioning profile itself.
 
 Without a 1024×1024 image in `AppIcon.appiconset`, the workflow falls back to an upscaled web icon and warns. Add a real icon before submitting.

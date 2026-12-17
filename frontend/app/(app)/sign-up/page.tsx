@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-export const metadata: Metadata = { title: "Sign up · Uni-Dictionary", robots: { index: false } };
+export const metadata: Metadata = { title: "Sign up · Lexaro", robots: { index: false } };
 
 export default function Page() {
   return (

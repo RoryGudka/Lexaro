@@ -40,9 +40,9 @@ Yearly gets a 1-week free trial (introductory offer, configured in App Store Con
 Web checkout (Stripe at the reference price) is NOT built yet; web shows Pro status for
 accounts that subscribed on iOS.
 
-Product IDs (App Store Connect, subscription group "Uni-Dictionary Pro"):
-`com.unidictionary.pro.monthly`, `com.unidictionary.pro.yearly` ("year" in the id marks yearly).
-Bundle id: `com.unidictionary.app`.
+Product IDs (App Store Connect, subscription group "Lexaro Pro"):
+`com.lexaro.pro.monthly`, `com.lexaro.pro.yearly` ("year" in the id marks yearly).
+Bundle id: `com.lexaro.app`.
 
 ## 2. Wire contract additions (backend/src/contract.ts + frontend copy + Swift models)
 

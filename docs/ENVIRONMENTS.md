@@ -3,9 +3,9 @@
 | | Staging | Production |
 |---|---|---|
 | Branch | `staging` (default branch) | `production` |
-| Website | https://staging.uni-dictionary.com (Vercel, protected) | https://www.uni-dictionary.com (Vercel, public) |
-| AWS stack | `UniDictionary-staging` | `UniDictionary-production` (table and user pool are retained and deletion-protected) |
-| App secret | `uni-dictionary/staging/app` | `uni-dictionary/production/app` |
+| Website | https://staging.lexaro.app (Vercel, protected) | https://lexaro.app (Vercel, public) |
+| AWS stack | `Lexaro-staging` | `Lexaro-production` (table and user pool are retained and deletion-protected) |
+| App secret | `lexaro/staging/app` | `lexaro/production/app` |
 | GitHub Environment | `staging` | `production` |
 | App Store server environment | Sandbox | Production (also accepts sandbox purchases from TestFlight and App Review) |
 | Stripe | test mode | live mode |
@@ -13,13 +13,13 @@
 
 **Flow.** Work lands on `staging`:
 - Vercel deploys the staging site.
-- Infra Deploy deploys `UniDictionary-staging` when `backend/` or `infra/` changed.
+- Infra Deploy deploys `Lexaro-staging` when `backend/` or `infra/` changed.
 
 To release, fast-forward `production` to `staging` (`git push origin staging:production`, or open a PR from `staging` into `production`). The same two deploys then run for production.
 
 ## How iOS uses both backends
 
-A TestFlight build is the exact binary that later ships on the App Store, so its config can't be chosen at build time. Instead the build carries both configs and picks one at launch (`ios/UniDictionary/Config/AppConfig.swift`):
+A TestFlight build is the exact binary that later ships on the App Store, so its config can't be chosen at build time. Instead the build carries both configs and picks one at launch (`ios/Lexaro/Config/AppConfig.swift`):
 
 - **Installed from the App Store** (production receipt): always production.
 - **TestFlight, App Review, Xcode** (sandbox receipt or none): the build's `sandbox_default`, which is staging unless you choose otherwise when running the iOS Release workflow. Testers can switch under **Settings › Testing**; the switch applies on the next launch, and each backend keeps its own sign-in.
@@ -52,7 +52,7 @@ App Review also installs with a sandbox receipt, so reviewers get `sandbox_defau
 
    Optional, in either environment:
    - `AWS_ROLE_ARN` (OIDC instead of access keys).
-   - `ALLOWED_ORIGINS`. It overrides `infra/cdk.json`. Staging already allows `https://staging.uni-dictionary.com` and `http://localhost:3000`; production allows `https://www.uni-dictionary.com` and `https://uni-dictionary.com`.
+   - `ALLOWED_ORIGINS`. It overrides `infra/cdk.json`. Staging already allows `https://staging.lexaro.app` and `http://localhost:3000`; production allows `https://lexaro.app` and `https://www.lexaro.app`.
    - `GOOGLE_CLIENT_ID` (variable) with `GOOGLE_CLIENT_SECRET` (secret).
    - `CLAUDE_MODEL`, `LIMIT_*`, `RATE_LIMIT_*`, `MONTHLY_BUDGET_USD`, `RESERVED_CONCURRENCY`.
 
@@ -64,9 +64,9 @@ App Review also installs with a sandbox receipt, so reviewers get `sandbox_defau
      - `IOS_DISTRIBUTION_CERTIFICATE_PASSWORD`.
    - Variables:
      - `APPLE_TEAM_ID`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`.
-     - Optional: `APPLE_BUNDLE_ID` (default `com.unidictionary.app`), `APPLE_PRODUCT_ID_MONTHLY` / `_YEARLY`, `PRIVACY_URL`, `SUPPORT_URL`, `IOS_RUNNER`, `MIN_IOS_SDK_MAJOR`.
+     - Optional: `APPLE_BUNDLE_ID` (default `com.lexaro.app`), `APPLE_PRODUCT_ID_MONTHLY` / `_YEARLY`, `PRIVACY_URL`, `SUPPORT_URL`, `IOS_RUNNER`, `MIN_IOS_SDK_MAJOR`.
 
-**IAM.** The deploy user needs to assume the CDK bootstrap roles (`cdk-*`), plus `secretsmanager:GetSecretValue` / `PutSecretValue` on `uni-dictionary/*` and `cloudformation:DescribeStacks`. `AdministratorAccess` is the simple option for a personal account.
+**IAM.** The deploy user needs to assume the CDK bootstrap roles (`cdk-*`), plus `secretsmanager:GetSecretValue` / `PutSecretValue` on `lexaro/*` and `cloudformation:DescribeStacks`. `AdministratorAccess` is the simple option for a personal account.
 
 ### 2. First deploy
 
@@ -82,7 +82,7 @@ Use two projects on the same repo, both with Root Directory `frontend`.
 |---|---|---|
 | Production Branch (Settings › Git) | `staging` | `production` |
 | Ignored Build Step (Settings › Git) | `[ "$VERCEL_GIT_COMMIT_REF" != "staging" ]` | `[ "$VERCEL_GIT_COMMIT_REF" != "production" ]` |
-| Domain | `staging.uni-dictionary.com` | `www.uni-dictionary.com` (+ redirect from `uni-dictionary.com`) |
+| Domain | `staging.lexaro.app` | `lexaro.app` (+ redirect from `www.lexaro.app`) |
 | Deployment Protection | Vercel Authentication on **all deployments**, including the production domain | Standard (public) |
 
 The Ignored Build Step stops each project from building the other branch.
@@ -103,7 +103,7 @@ Environment variables (Production scope in each project; values from the Infra D
 
 ### 4. App Store Connect
 
-1. Create the app (bundle id `com.unidictionary.app`) and the subscription group **Uni-Dictionary Pro** with `com.unidictionary.pro.monthly` ($8.99) and `com.unidictionary.pro.yearly` ($69.99, 1-week free trial). One set of products serves both environments.
+1. Create the app (bundle id `com.lexaro.app`) and the subscription group **Lexaro Pro** with `com.lexaro.pro.monthly` ($8.99) and `com.lexaro.pro.yearly` ($69.99, 1-week free trial). One set of products serves both environments.
 2. Generate an In-App Purchase key under Users and Access › Integrations › In-App Purchase. It provides the `APPLE_APP_STORE_*` values in both GitHub environments.
 3. Under App Information › App Store Server Notifications (Version 2), set:
    - **Production Server URL** to the production `AppleNotificationUrl` output;

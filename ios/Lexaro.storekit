@@ -20,11 +20,11 @@
       "localizations" : [
         {
           "description" : "Bigger daily and monthly allowances",
-          "displayName" : "Uni-Dictionary Pro",
+          "displayName" : "Lexaro Pro",
           "locale" : "en_US"
         }
       ],
-      "name" : "Uni-Dictionary Pro",
+      "name" : "Lexaro Pro",
       "subscriptions" : [
         {
           "adHocOffers" : [
@@ -45,7 +45,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.unidictionary.pro.monthly",
+          "productID" : "com.lexaro.pro.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Pro Monthly",
           "subscriptionGroupID" : "2A7D5E10",
@@ -74,7 +74,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.unidictionary.pro.yearly",
+          "productID" : "com.lexaro.pro.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Pro Yearly",
           "subscriptionGroupID" : "2A7D5E10",

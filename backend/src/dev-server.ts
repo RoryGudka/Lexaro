@@ -72,5 +72,5 @@ createServer(async (req, res) => {
     toResponder(res, cors)
   );
 }).listen(PORT, () => {
-  console.info(`Uni-Dictionary API listening on http://localhost:${PORT}`);
+  console.info(`Lexaro API listening on http://localhost:${PORT}`);
 });

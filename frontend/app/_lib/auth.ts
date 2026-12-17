@@ -3,7 +3,7 @@ import type { MessageKey } from "@/_i18n/translate";
 
 const userPoolId = process.env.NEXT_PUBLIC_COGNITO_USER_POOL_ID ?? "";
 const userPoolClientId = process.env.NEXT_PUBLIC_COGNITO_CLIENT_ID ?? "";
-/** Cognito hosted domain, e.g. uni-dictionary-production.auth.us-east-1.amazoncognito.com. Enables Google. */
+/** Cognito hosted domain, e.g. lexaro-production.auth.us-east-1.amazoncognito.com. Enables Google. */
 const domain = (process.env.NEXT_PUBLIC_COGNITO_DOMAIN ?? "").replace(/^https?:\/\//, "").replace(/\/+$/, "");
 
 export const authEnabled = !!(userPoolId && userPoolClientId);

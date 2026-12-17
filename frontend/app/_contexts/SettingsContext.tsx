@@ -39,7 +39,7 @@ const parseProfile = (value: unknown): Profile | null => {
 
 /** Reads the v1 profile shape so existing users keep their languages. */
 const legacyProfile = (): Profile | null => {
-  const old = readJson("unidict:profile:v1") as { nativeLanguage?: unknown; learningLanguage?: unknown } | null;
+  const old = readJson("lexaro:profile:v1") as { nativeLanguage?: unknown; learningLanguage?: unknown } | null;
   return parseProfile(old && { nativeLanguage: old.nativeLanguage, targetLanguage: old.learningLanguage });
 };
 

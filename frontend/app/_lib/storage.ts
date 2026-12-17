@@ -1,7 +1,7 @@
 export const STORAGE_KEYS = {
-  profile: "unidict:profile:v2",
-  history: "unidict:history:v1",
-  saved: "unidict:saved:v1",
+  profile: "lexaro:profile:v2",
+  history: "lexaro:history:v1",
+  saved: "lexaro:saved:v1",
 } as const;
 
 export function readJson(key: string): unknown {

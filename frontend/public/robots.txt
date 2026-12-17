@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://www.uni-dictionary.com
+Host: https://lexaro.app
 
 # Sitemaps
-Sitemap: https://www.uni-dictionary.com/sitemap.xml
+Sitemap: https://lexaro.app/sitemap.xml

@@ -1,4 +1,4 @@
-// Deploys a Uni-Dictionary stage: CDK stack (with config from env) + app secret values.
+// Deploys a Lexaro stage: CDK stack (with config from env) + app secret values.
 //
 //   node scripts/deploy.mjs [--stage staging|production] [--bootstrap] [--diff] [--skip-secrets] [--secrets-only] [-- <cdk args>]
 //
@@ -24,7 +24,7 @@ import { fileURLToPath } from "node:url";
 
 const infraDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-/** Keys stored in the app secret (uni-dictionary/<stage>/app). */
+/** Keys stored in the app secret (lexaro/<stage>/app). */
 const SECRET_KEYS = [
   "ANTHROPIC_API_KEY",
   "GOOGLE_CLIENT_SECRET",
@@ -151,7 +151,7 @@ const run = (args) => {
  * GOOGLE_CLIENT_SECRET from the secret at deploy time.
  */
 async function updateSecrets({ allowMissing }) {
-  const secretId = `uni-dictionary/${stage}/app`;
+  const secretId = `lexaro/${stage}/app`;
   const provided = Object.fromEntries(
     SECRET_KEYS.filter((key) => env[key]?.trim()).map((key) => [key, env[key].trim()])
   );

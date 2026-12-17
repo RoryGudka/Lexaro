@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct UniDictionaryApp: App {
+struct LexaroApp: App {
     init() {
         // Start the Transaction.updates listener as early as possible.
         AppServices.shared.start()

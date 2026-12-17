@@ -1,9 +1,9 @@
 {
-  "name": "uni-dictionary-infra",
+  "name": "lexaro-infra",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "AWS CDK app for the Uni-Dictionary API",
+  "description": "AWS CDK app for the Lexaro API",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "synth": "cdk synth",

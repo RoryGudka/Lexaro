@@ -36,7 +36,7 @@ const getClient = async () => {
   const { ANTHROPIC_API_KEY } = await getSecrets();
   if (!ANTHROPIC_API_KEY) {
     console.error("ANTHROPIC_API_KEY is not configured");
-    throw new AppError("UPSTREAM", "Uni-Dictionary isn't available right now. Please try again later.");
+    throw new AppError("UPSTREAM", "Lexaro isn't available right now. Please try again later.");
   }
   if (client?.key !== ANTHROPIC_API_KEY) {
     client = { key: ANTHROPIC_API_KEY, instance: new Anthropic({ apiKey: ANTHROPIC_API_KEY, maxRetries: 1 }) };

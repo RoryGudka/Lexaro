@@ -25,8 +25,8 @@ PLURAL_CATEGORIES = {"zero", "one", "two", "few", "many", "other"}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IOS = os.path.dirname(HERE)
-RESOURCES = os.path.join(IOS, "UniDictionary", "Resources")
-SOURCES = os.path.join(IOS, "UniDictionary")
+RESOURCES = os.path.join(IOS, "Lexaro", "Resources")
+SOURCES = os.path.join(IOS, "Lexaro")
 
 PLACEHOLDER = re.compile(
     r"%(?:(\d+)\$)?[-+ 0#']*\d*(?:\.\d+)?(?:hh|h|ll|l|q|z|t|j|L)?([@dDiuUxXoOfFeEgGcCsSpaA])"

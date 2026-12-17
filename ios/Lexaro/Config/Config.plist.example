@@ -9,7 +9,7 @@
 	<string>staging</string>
 	<key>production</key>
 	<dict>
-		<!-- CDK output ApiUrl of UniDictionary-production, without the trailing slash. -->
+		<!-- CDK output ApiUrl of Lexaro-production, without the trailing slash. -->
 		<key>API_URL</key>
 		<string></string>
 		<!-- Region of the user pool (the part of UserPoolId before "_"). -->
@@ -28,15 +28,15 @@
 		<key>COGNITO_CLIENT_ID</key>
 		<string></string>
 	</dict>
-	<!-- App Store Connect product ids (subscription group "Uni-Dictionary Pro"); same in both environments. -->
+	<!-- App Store Connect product ids (subscription group "Lexaro Pro"); same in both environments. -->
 	<key>PRODUCT_ID_MONTHLY</key>
-	<string>com.unidictionary.pro.monthly</string>
+	<string>com.lexaro.pro.monthly</string>
 	<key>PRODUCT_ID_YEARLY</key>
-	<string>com.unidictionary.pro.yearly</string>
+	<string>com.lexaro.pro.yearly</string>
 	<!-- Links shown on the paywall and in Settings. -->
 	<key>PRIVACY_URL</key>
-	<string>https://www.uni-dictionary.com/privacy</string>
+	<string>https://lexaro.app/privacy</string>
 	<key>SUPPORT_URL</key>
-	<string>https://www.uni-dictionary.com</string>
+	<string>https://lexaro.app</string>
 </dict>
 </plist>

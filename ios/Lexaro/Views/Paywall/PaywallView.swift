@@ -1,7 +1,7 @@
 import StoreKit
 import SwiftUI
 
-/// Uni-Dictionary Pro paywall: plan cards with StoreKit prices, Free vs Pro comparison from
+/// Lexaro Pro paywall: plan cards with StoreKit prices, Free vs Pro comparison from
 /// GET /v1/plans, restore, manage, legal links and the auto-renewal disclosure App Review needs.
 /// Purchasing requires an account; signed-out users sign in first and the purchase continues.
 struct PaywallView: View {

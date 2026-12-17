@@ -25,7 +25,7 @@ globalThis.awslambda = {
 };
 
 // Lambda loads the asset as CommonJS; here it sits under infra's "type": "module".
-const bundle = path.join(os.tmpdir(), "uni-dictionary-bundle.cjs");
+const bundle = path.join(os.tmpdir(), "lexaro-bundle.cjs");
 fs.copyFileSync(path.join(assetDir, "index.js"), bundle);
 const { handler } = createRequire(import.meta.url)(bundle);
 

@@ -27,7 +27,7 @@ export interface StageConfig {
   monthlyBudgetUsd?: number;
   /** Caps concurrent executions to bound abuse. 0 leaves it unreserved (new accounts often can't reserve). */
   reservedConcurrency?: number;
-  /** App Store bundle id for in-app purchases. Defaults to "com.unidictionary.app". */
+  /** App Store bundle id for in-app purchases. Defaults to "com.lexaro.app". */
   appleBundleId?: string;
   /** Numeric App Apple ID from App Store Connect (App Information). Required for Production. */
   appleAppAppleId?: string;
@@ -58,7 +58,7 @@ const SECRET_TEMPLATE = {
   // in this template: changing the template can make CloudFormation regenerate the whole secret.
 };
 
-export class UniDictionaryStack extends Stack {
+export class LexaroStack extends Stack {
   constructor(scope: Construct, id: string, { stage, config, ...props }: Props) {
     super(scope, id, props);
 
@@ -79,7 +79,7 @@ export class UniDictionaryStack extends Stack {
 
     // Created with empty values; fill them in with `aws secretsmanager put-secret-value` (see README).
     const secret = new secretsmanager.Secret(this, "AppSecret", {
-      secretName: `uni-dictionary/${stage}/app`,
+      secretName: `lexaro/${stage}/app`,
       description: "Anthropic API key, Google OAuth client secret and App Store In-App Purchase key",
       generateSecretString: {
         secretStringTemplate: JSON.stringify(SECRET_TEMPLATE),
@@ -91,7 +91,7 @@ export class UniDictionaryStack extends Stack {
 
     // Accounts: email + password with emailed verification codes, plus optional Google sign-in.
     const userPool = new cognito.UserPool(this, "Users", {
-      userPoolName: `uni-dictionary-${stage}`,
+      userPoolName: `lexaro-${stage}`,
       selfSignUpEnabled: true,
       signInAliases: { email: true },
       autoVerify: { email: true },
@@ -106,8 +106,8 @@ export class UniDictionaryStack extends Stack {
       },
       accountRecovery: cognito.AccountRecovery.EMAIL_ONLY,
       userVerification: {
-        emailSubject: "Your Uni-Dictionary code",
-        emailBody: "Your Uni-Dictionary verification code is {####}",
+        emailSubject: "Your Lexaro code",
+        emailBody: "Your Lexaro verification code is {####}",
         emailStyle: cognito.VerificationEmailStyle.CODE,
       },
       deletionProtection: isProd,
@@ -130,7 +130,7 @@ export class UniDictionaryStack extends Stack {
       });
       identityProviders.push(cognito.UserPoolClientIdentityProvider.GOOGLE);
       authDomain = userPool.addDomain("Domain", {
-        cognitoDomain: { domainPrefix: config.authDomainPrefix ?? `uni-dictionary-${stage}` },
+        cognitoDomain: { domainPrefix: config.authDomainPrefix ?? `lexaro-${stage}` },
       });
     }
 
@@ -192,7 +192,7 @@ export class UniDictionaryStack extends Stack {
         COGNITO_USER_POOL_ID: userPool.userPoolId,
         COGNITO_CLIENT_ID: userPoolClient.userPoolClientId,
         ALLOWED_ORIGINS: config.allowedOrigins.join(","),
-        APPLE_BUNDLE_ID: config.appleBundleId ?? "com.unidictionary.app",
+        APPLE_BUNDLE_ID: config.appleBundleId ?? "com.lexaro.app",
         APPLE_APP_STORE_ENVIRONMENT: config.appleEnvironment ?? (isProd ? "Production" : "Sandbox"),
         ...(config.appleAppAppleId ? { APPLE_APP_APPLE_ID: config.appleAppAppleId } : {}),
         ...(config.appleIssuerId ? { APPLE_APP_STORE_ISSUER_ID: config.appleIssuerId } : {}),
@@ -225,7 +225,7 @@ export class UniDictionaryStack extends Stack {
     if (config.budgetAlertEmail) {
       new budgets.CfnBudget(this, "MonthlyBudget", {
         budget: {
-          budgetName: `uni-dictionary-${stage}-monthly`,
+          budgetName: `lexaro-${stage}-monthly`,
           budgetType: "COST",
           timeUnit: "MONTHLY",
           budgetLimit: { amount: config.monthlyBudgetUsd ?? 25, unit: "USD" },

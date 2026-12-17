@@ -3,8 +3,8 @@
 *.xcworkspace/
 !*.xcworkspace/contents.xcworkspacedata
 
-# Real configuration (copy UniDictionary/Config/Config.plist.example)
-UniDictionary/Config/Config.plist
+# Real configuration (copy Lexaro/Config/Config.plist.example)
+Lexaro/Config/Config.plist
 
 # Xcode
 DerivedData/

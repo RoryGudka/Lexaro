@@ -36,7 +36,7 @@ export default function Wordmark() {
           display: { xs: "none", sm: "inline" },
         }}
       >
-        Uni-Dictionary
+        Lexaro
       </Typography>
     </Box>
   );

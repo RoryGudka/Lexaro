@@ -187,7 +187,7 @@ export const deleteEntitlement = async (userId: string) => {
 /* ------------------------------------------------------------------ */
 
 const conflict = () =>
-  new AppError("CONFLICT", "This purchase belongs to a different Uni-Dictionary account.");
+  new AppError("CONFLICT", "This purchase belongs to a different Lexaro account.");
 
 const notConfigured = () =>
   new AppError("UPSTREAM", "In-app purchases aren't available on this server right now.", 503);

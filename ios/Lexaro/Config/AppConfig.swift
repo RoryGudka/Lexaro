@@ -40,7 +40,7 @@ enum AppConfig {
     /// Testers can pick the environment; App Store installs can't.
     static var canSwitchEnvironment: Bool { !isAppStoreInstall && BackendEnvironment.allCases.filter(isConfigured).count > 1 }
 
-    private static let overrideKey = "unidictionary.environmentOverride"
+    private static let overrideKey = "lexaro.environmentOverride"
 
     /// The environment chosen for the next launch (testers only).
     static var selectedEnvironment: BackendEnvironment {
@@ -88,11 +88,11 @@ enum AppConfig {
     // MARK: - Shared values
 
     static var productIdMonthly: String {
-        string("PRODUCT_ID_MONTHLY", fallback: "com.unidictionary.pro.monthly")
+        string("PRODUCT_ID_MONTHLY", fallback: "com.lexaro.pro.monthly")
     }
 
     static var productIdYearly: String {
-        string("PRODUCT_ID_YEARLY", fallback: "com.unidictionary.pro.yearly")
+        string("PRODUCT_ID_YEARLY", fallback: "com.lexaro.pro.yearly")
     }
 
     static var productIds: [String] {
@@ -100,13 +100,13 @@ enum AppConfig {
     }
 
     static var privacyPolicyURL: URL {
-        URL(string: string("PRIVACY_URL", fallback: "https://www.uni-dictionary.com/privacy"))
-            ?? URL(string: "https://www.uni-dictionary.com/privacy")!
+        URL(string: string("PRIVACY_URL", fallback: "https://lexaro.app/privacy"))
+            ?? URL(string: "https://lexaro.app/privacy")!
     }
 
     static var supportURL: URL {
-        URL(string: string("SUPPORT_URL", fallback: "https://www.uni-dictionary.com"))
-            ?? URL(string: "https://www.uni-dictionary.com")!
+        URL(string: string("SUPPORT_URL", fallback: "https://lexaro.app"))
+            ?? URL(string: "https://lexaro.app")!
     }
 
     /// Apple's standard Licensed Application End User License Agreement.

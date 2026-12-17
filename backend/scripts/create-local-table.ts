@@ -1,6 +1,6 @@
 /**
  * Creates the app table in DynamoDB Local, mirroring infra/lib/stack.ts.
- * Usage: DYNAMODB_ENDPOINT=http://localhost:8000 TABLE_NAME=uni-dictionary-local npx tsx scripts/create-local-table.ts
+ * Usage: DYNAMODB_ENDPOINT=http://localhost:8000 TABLE_NAME=lexaro-local npx tsx scripts/create-local-table.ts
  */
 import { CreateTableCommand, DynamoDBClient, ResourceInUseException } from "@aws-sdk/client-dynamodb";
 

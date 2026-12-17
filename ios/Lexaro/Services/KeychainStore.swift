@@ -4,7 +4,7 @@ import Security
 /// Small wrapper over the generic-password Keychain for auth tokens.
 enum KeychainStore {
     /// Per backend environment: staging and production are separate user pools.
-    private static let service = "com.unidictionary.app.auth.\(AppConfig.environment.rawValue)"
+    private static let service = "com.lexaro.app.auth.\(AppConfig.environment.rawValue)"
 
     static func get(_ key: String) -> String? {
         let query: [String: Any] = [

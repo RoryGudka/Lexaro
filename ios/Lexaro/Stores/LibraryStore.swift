@@ -32,8 +32,8 @@ final class LibraryStore {
 
     private static let maxHistory = 60
     private static let maxSaved = 500
-    private static let historyKey = "unidict.history.v1"
-    private static let savedKey = "unidict.saved.v1"
+    private static let historyKey = "lexaro.history.v1"
+    private static let savedKey = "lexaro.saved.v1"
 
     init() {
         history = Self.load([HistoryItem].self, key: Self.historyKey)

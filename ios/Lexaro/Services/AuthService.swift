@@ -78,7 +78,7 @@ final class AuthService {
         static let refresh = "cognito.refreshToken"
         static let expires = "cognito.expiresAt"
         static let email = "cognito.email"
-        static let installMarker = "unidict.installed.v1"
+        static let installMarker = "lexaro.installed.v1"
     }
 
     private init() {

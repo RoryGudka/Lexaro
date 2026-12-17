@@ -93,12 +93,12 @@ struct Wordmark: View {
                 .background(Theme.accent, in: RoundedRectangle(cornerRadius: markSize * 0.3, style: .continuous))
                 .accessibilityHidden(true)
             if showsName {
-                Text(verbatim: "Uni-Dictionary")
+                Text(verbatim: "Lexaro")
                     .font(.serif(.headline))
                     .foregroundStyle(Theme.ink)
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text(verbatim: "Uni-Dictionary"))
+        .accessibilityLabel(Text(verbatim: "Lexaro"))
     }
 }

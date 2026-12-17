@@ -38,7 +38,7 @@ const item = (overrides: {
   status: overrides.status ?? 1,
   transaction: {
     originalTransactionId: overrides.otid ?? "1000",
-    productId: overrides.productId ?? "com.unidictionary.pro.monthly",
+    productId: overrides.productId ?? "com.lexaro.pro.monthly",
     expiresDate: overrides.expires,
     appAccountToken: overrides.token ?? USER,
     environment: "Sandbox",
@@ -94,8 +94,8 @@ test("missing Apple configuration disables in-app purchases", async () => {
 test("the latest-expiring transaction wins", () => {
   const entitlement = entitlementFromStatuses(
     [
-      item({ expires: NOW + 2 * DAY, productId: "com.unidictionary.pro.monthly" }),
-      item({ expires: NOW + 300 * DAY, productId: "com.unidictionary.pro.yearly", autoRenew: false }),
+      item({ expires: NOW + 2 * DAY, productId: "com.lexaro.pro.monthly" }),
+      item({ expires: NOW + 300 * DAY, productId: "com.lexaro.pro.yearly", autoRenew: false }),
       item({ expires: NOW - 10 * DAY }),
     ],
     USER,
@@ -103,7 +103,7 @@ test("the latest-expiring transaction wins", () => {
   );
   assert.equal(entitlement.plan, "pro");
   assert.equal(entitlement.source, "app_store");
-  assert.equal(entitlement.productId, "com.unidictionary.pro.yearly");
+  assert.equal(entitlement.productId, "com.lexaro.pro.yearly");
   assert.equal(entitlement.expiresAt, new Date(NOW + 300 * DAY).toISOString());
   assert.equal(entitlement.willRenew, false);
 });

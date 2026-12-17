@@ -1,6 +1,6 @@
 import Foundation
 
-/// HTTP client for the Uni-Dictionary API. Attaches the Cognito access token when signed in,
+/// HTTP client for the Lexaro API. Attaches the Cognito access token when signed in,
 /// retries once with a refreshed token after a 401, and maps failures to `APIError`.
 /// Throws only `APIError` or `CancellationError`.
 @MainActor

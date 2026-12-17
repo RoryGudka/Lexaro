@@ -14,7 +14,7 @@ const enabled = !!POSTHOG_KEY && process.env.NEXT_PUBLIC_ENVIRONMENT === "produc
 // Initialized at module load so it's ready before any child effect captures.
 if (enabled && typeof window !== "undefined") {
   posthog.init(POSTHOG_KEY!, {
-    api_host: "https://www.uni-dictionary.com/ingest",
+    api_host: "https://lexaro.app/ingest",
     capture_pageview: false,
     session_recording: { maskInputOptions: { password: true } },
   });

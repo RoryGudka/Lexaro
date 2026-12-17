@@ -1,4 +1,4 @@
-# Uni-Dictionary
+# Lexaro
 
 A dictionary and translator for language learners, served by Claude. Type a word, phrase or whole sentence in either of your languages:
 
@@ -39,11 +39,11 @@ infra/     AWS CDK app: Cognito, DynamoDB, Secrets Manager, Lambda + Function UR
 
 ## Deploy
 
-Staging and production are two copies of the stack (`UniDictionary-staging`, `UniDictionary-production`), deployed from the `staging` and `production` branches. **[docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md) lists everything to set up, and where.**
+Staging and production are two copies of the stack (`Lexaro-staging`, `Lexaro-production`), deployed from the `staging` and `production` branches. **[docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md) lists everything to set up, and where.**
 
 Prerequisites: AWS credentials, Node 22+, an Anthropic API key.
 
-All deploys go through `infra/scripts/deploy.mjs`, which deploys the CDK stack and then merges your secret values into the stage's Secrets Manager secret (`uni-dictionary/<stage>/app`). It reads its settings from the environment, layered as shell < `infra/.env` < `infra/.env.<stage>`:
+All deploys go through `infra/scripts/deploy.mjs`, which deploys the CDK stack and then merges your secret values into the stage's Secrets Manager secret (`lexaro/<stage>/app`). It reads its settings from the environment, layered as shell < `infra/.env` < `infra/.env.<stage>`:
 
 - **AWS account and region**: `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` (or `AWS_PROFILE`), `AWS_REGION`, and optionally `AWS_ACCOUNT_ID`, which aborts the deploy if the credentials belong to another account.
 - **Stack config**: `ALLOWED_ORIGINS`, `APPLE_*`, `CLAUDE_MODEL`, `LIMIT_*`, `STRIPE_PRICE_ID_*` and so on. These override the stage's values in `infra/cdk.json` (see `infra/lib/env-config.ts`).
@@ -65,10 +65,10 @@ All deploys go through `infra/scripts/deploy.mjs`, which deploys the CDK stack a
 **Google sign-in (optional):** create an OAuth client in Google Cloud with the redirect URI `https://<AuthDomain>/oauth2/idpresponse`, put its secret in `GOOGLE_CLIENT_SECRET` in the app secret, then set `googleClientId` (and optionally `authDomainPrefix`) on the stage in `cdk.json` and redeploy. Set `NEXT_PUBLIC_COGNITO_DOMAIN` to the `AuthDomain` output. The frontend shows "Continue with Google" only when that variable is set.
 
 **App Store subscriptions (Pro):** in-app purchases stay disabled until the steps below are done (`POST /v1/subscriptions/apple` returns 503 and the webhook ignores notifications).
-1. In App Store Connect, create the app with bundle id `com.unidictionary.app`, then under Monetization > Subscriptions create the subscription group **Uni-Dictionary Pro** with two auto-renewable products: `com.unidictionary.pro.monthly` ($8.99 / month) and `com.unidictionary.pro.yearly` ($69.99 / year, with a 1-week free-trial introductory offer).
+1. In App Store Connect, create the app with bundle id `com.lexaro.app`, then under Monetization > Subscriptions create the subscription group **Lexaro Pro** with two auto-renewable products: `com.lexaro.pro.monthly` ($8.99 / month) and `com.lexaro.pro.yearly` ($69.99 / year, with a 1-week free-trial introductory offer).
 2. Under Users and Access > Integrations > In-App Purchase, generate a key. Note the **Issuer ID** and **Key ID** and download the `.p8` file (it can only be downloaded once).
 3. Put the `.p8` contents in `APPLE_APP_STORE_PRIVATE_KEY` in the app secret (step 3 above; newlines may be written as `\n`).
-4. Set `APPLE_APP_APPLE_ID`, `APPLE_APP_STORE_ISSUER_ID` and `APPLE_APP_STORE_KEY_ID` in `infra/.env.<stage>` / GitHub variables (or `appleAppAppleId` (the numeric Apple ID from App Information; required for Production), `appleIssuerId`, `appleKeyId` on the stage in `cdk.json`). Optional: `appleBundleId` (default `com.unidictionary.app`) and `appleEnvironment` (default `Production` on prod, `Sandbox` otherwise; a Production server also accepts sandbox purchases from TestFlight and App Review). Redeploy.
+4. Set `APPLE_APP_APPLE_ID`, `APPLE_APP_STORE_ISSUER_ID` and `APPLE_APP_STORE_KEY_ID` in `infra/.env.<stage>` / GitHub variables (or `appleAppAppleId` (the numeric Apple ID from App Information; required for Production), `appleIssuerId`, `appleKeyId` on the stage in `cdk.json`). Optional: `appleBundleId` (default `com.lexaro.app`) and `appleEnvironment` (default `Production` on prod, `Sandbox` otherwise; a Production server also accepts sandbox purchases from TestFlight and App Review). Redeploy.
 5. Under App Information > App Store Server Notifications, set **both** the Production and Sandbox server URLs to the `AppleNotificationUrl` output, Version 2. Use "Request a Test Notification" to check the endpoint (the logs show `apple-notification` with type `TEST`).
 
 **Email:** Cognito's built-in email sender is limited to a small number of messages per day. Before launch, configure Amazon SES for the user pool's verification emails.

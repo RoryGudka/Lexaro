@@ -61,7 +61,7 @@ export const isAbortError = (error: unknown) =>
 /** Messages are English and for logs only; the UI shows localized copy chosen by `code`. */
 export const toApiError = (error: unknown): ApiError => {
   if (error instanceof ApiError) return error;
-  return new ApiError(0, "NETWORK", "Couldn't reach the Uni-Dictionary service.");
+  return new ApiError(0, "NETWORK", "Couldn't reach the Lexaro service.");
 };
 
 export interface RequestOptions {

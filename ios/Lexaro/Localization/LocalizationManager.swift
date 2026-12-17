@@ -23,7 +23,7 @@ final class LocalizationManager {
 
     @ObservationIgnored private var bundle: Bundle
     private let fallbackBundle: Bundle
-    private static let missing = "__unidictionary_missing__"
+    private static let missing = "__lexaro_missing__"
 
     var locale: Locale { Locale(identifier: localeIdentifier) }
 

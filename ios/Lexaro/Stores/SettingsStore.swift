@@ -36,9 +36,9 @@ final class SettingsStore {
     private let localization: LocalizationManager
 
     private enum Keys {
-        static let profile = "unidict.profile.v1"
-        static let onboarded = "unidict.onboarded.v1"
-        static let appearance = "unidict.appearance.v1"
+        static let profile = "lexaro.profile.v1"
+        static let onboarded = "lexaro.onboarded.v1"
+        static let appearance = "lexaro.appearance.v1"
     }
 
     init(auth: AuthService, localization: LocalizationManager) {

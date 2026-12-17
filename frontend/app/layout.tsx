@@ -35,7 +35,7 @@ const notoSerifJP = Noto_Serif_JP({
 const isProduction = process.env.NEXT_PUBLIC_ENVIRONMENT === "production";
 
 export const metadata: Metadata = {
-  title: `Uni-Dictionary`,
+  title: `Lexaro`,
   description: `Look up any word, phrase or sentence in the language you are learning. Clear definitions, natural examples and word-by-word breakdowns, powered by Claude.`,
   keywords: [
     "dictionary",
@@ -45,20 +45,20 @@ export const metadata: Metadata = {
     "foreign languages",
   ],
   authors: [{ name: "Rory Gudka" }],
-  metadataBase: new URL("https://www.uni-dictionary.com"),
+  metadataBase: new URL("https://lexaro.app"),
   openGraph: {
-    title: "Uni-Dictionary",
+    title: "Lexaro",
     description:
       "Look up any word, phrase or sentence in the language you are learning. Clear definitions, natural examples and word-by-word breakdowns, powered by Claude.",
     type: "website",
     locale: "en_US",
-    siteName: "Uni-Dictionary",
-    url: "https://www.uni-dictionary.com",
-    images: [{ url: "https://www.uni-dictionary.com/og-image.jpg" }],
+    siteName: "Lexaro",
+    url: "https://lexaro.app",
+    images: [{ url: "https://lexaro.app/og-image.jpg" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Uni-Dictionary",
+    title: "Lexaro",
     description:
       "Look up any word, phrase or sentence in the language you are learning. Clear definitions, natural examples and word-by-word breakdowns, powered by Claude.",
     creator: "@rorygudka",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     apple: "/icons/icon-512x512.png",
     shortcut: "/icons/icon-512x512.png",
   },
-  applicationName: "Uni-Dictionary",
+  applicationName: "Lexaro",
   generator: "Next.js",
   referrer: "origin-when-cross-origin",
   category: "education",

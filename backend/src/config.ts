@@ -63,7 +63,7 @@ export const config = {
   searchCostUsd: num("SEARCH_COST_USD", 0.012) || 0.012,
   /** App Store in-app purchases. Missing settings (or private key) disable IAP cleanly. */
   apple: {
-    bundleId: env.APPLE_BUNDLE_ID || "com.unidictionary.app",
+    bundleId: env.APPLE_BUNDLE_ID || "com.lexaro.app",
     /** Numeric App Apple ID; required to verify Production transactions. */
     appAppleId: env.APPLE_APP_APPLE_ID ? Number(env.APPLE_APP_APPLE_ID) : undefined,
     /** "Production" or "Sandbox". A Production server also accepts Sandbox (TestFlight, App Review). */

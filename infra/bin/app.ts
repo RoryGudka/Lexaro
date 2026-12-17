@@ -1,5 +1,5 @@
 import { App } from "aws-cdk-lib";
-import { type StageConfig, UniDictionaryStack } from "../lib/stack";
+import { type StageConfig, LexaroStack } from "../lib/stack";
 import { stageConfigFromEnv } from "../lib/env-config";
 
 const app = new App();
@@ -12,12 +12,12 @@ if (!stages[stage] && !process.env.ALLOWED_ORIGINS) {
 // cdk.json values, overridden by deploy-time environment variables (see lib/env-config.ts).
 const config = stageConfigFromEnv(stages[stage]);
 
-new UniDictionaryStack(app, `UniDictionary-${stage}`, {
+new LexaroStack(app, `Lexaro-${stage}`, {
   stage,
   config,
   env: {
     account: process.env.CDK_DEFAULT_ACCOUNT,
     region: process.env.CDK_DEFAULT_REGION ?? "us-east-1",
   },
-  tags: { project: "uni-dictionary", stage },
+  tags: { project: "lexaro", stage },
 });

@@ -1075,85 +1075,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign out of Uni-Dictionary?"
+            "value" : "Sign out of Lexaro?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Cerrar sesión en Uni-Dictionary?"
+            "value" : "¿Cerrar sesión en Lexaro?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se déconnecter de Uni-Dictionary ?"
+            "value" : "Se déconnecter de Lexaro ?"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Von Uni-Dictionary abmelden?"
+            "value" : "Von Lexaro abmelden?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uscire da Uni-Dictionary?"
+            "value" : "Uscire da Lexaro?"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sair do Uni-Dictionary?"
+            "value" : "Sair do Lexaro?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выйти из Uni-Dictionary?"
+            "value" : "Выйти из Lexaro?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary'den çıkış yapılsın mı?"
+            "value" : "Lexaro'den çıkış yapılsın mı?"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary からサインアウトしますか？"
+            "value" : "Lexaro からサインアウトしますか？"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary에서 로그아웃할까요?"
+            "value" : "Lexaro에서 로그아웃할까요?"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要退出 Uni-Dictionary 吗？"
+            "value" : "要退出 Lexaro 吗？"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要登出 Uni-Dictionary 嗎？"
+            "value" : "要登出 Lexaro 嗎？"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đăng xuất khỏi Uni-Dictionary?"
+            "value" : "Đăng xuất khỏi Lexaro?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keluar dari Uni-Dictionary?"
+            "value" : "Keluar dari Lexaro?"
           }
         }
       }
@@ -8394,85 +8394,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary is very busy right now. Please try again in a little while."
+            "value" : "Lexaro is very busy right now. Please try again in a little while."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary está muy ocupado ahora mismo. Inténtalo de nuevo dentro de un rato."
+            "value" : "Lexaro está muy ocupado ahora mismo. Inténtalo de nuevo dentro de un rato."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary est très sollicité en ce moment. Réessayez dans un petit moment."
+            "value" : "Lexaro est très sollicité en ce moment. Réessayez dans un petit moment."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary ist gerade sehr ausgelastet. Bitte versuch es gleich noch einmal."
+            "value" : "Lexaro ist gerade sehr ausgelastet. Bitte versuch es gleich noch einmal."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary è molto occupato in questo momento. Riprova tra un po'."
+            "value" : "Lexaro è molto occupato in questo momento. Riprova tra un po'."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Uni-Dictionary está muito ocupado agora. Tente novamente daqui a pouco."
+            "value" : "O Lexaro está muito ocupado agora. Tente novamente daqui a pouco."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary сейчас перегружен. Попробуйте чуть позже."
+            "value" : "Lexaro сейчас перегружен. Попробуйте чуть позже."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary şu anda çok yoğun. Lütfen biraz sonra tekrar dene."
+            "value" : "Lexaro şu anda çok yoğun. Lütfen biraz sonra tekrar dene."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary は現在たいへん混み合っています。しばらくしてからもう一度お試しください。"
+            "value" : "Lexaro は現在たいへん混み合っています。しばらくしてからもう一度お試しください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지금 Uni-Dictionary 사용량이 많습니다. 잠시 후 다시 시도해 주세요."
+            "value" : "지금 Lexaro 사용량이 많습니다. 잠시 후 다시 시도해 주세요."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary 当前非常繁忙，请稍后再试。"
+            "value" : "Lexaro 当前非常繁忙，请稍后再试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary 目前非常忙碌，請稍後再試。"
+            "value" : "Lexaro 目前非常忙碌，請稍後再試。"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary hiện đang rất bận. Vui lòng thử lại sau ít phút."
+            "value" : "Lexaro hiện đang rất bận. Vui lòng thử lại sau ít phút."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary sedang sangat sibuk. Silakan coba lagi sebentar lagi."
+            "value" : "Lexaro sedang sangat sibuk. Silakan coba lagi sebentar lagi."
           }
         }
       }
@@ -8483,85 +8483,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This App Store subscription is already linked to a different Uni-Dictionary account."
+            "value" : "This App Store subscription is already linked to a different Lexaro account."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta suscripción de App Store ya está vinculada a otra cuenta de Uni-Dictionary."
+            "value" : "Esta suscripción de App Store ya está vinculada a otra cuenta de Lexaro."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cet abonnement App Store est déjà associé à un autre compte Uni-Dictionary."
+            "value" : "Cet abonnement App Store est déjà associé à un autre compte Lexaro."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses App Store-Abo ist bereits mit einem anderen Uni-Dictionary-Konto verknüpft."
+            "value" : "Dieses App Store-Abo ist bereits mit einem anderen Lexaro-Konto verknüpft."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questo abbonamento App Store è già collegato a un altro account Uni-Dictionary."
+            "value" : "Questo abbonamento App Store è già collegato a un altro account Lexaro."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta assinatura da App Store já está vinculada a outra conta do Uni-Dictionary."
+            "value" : "Esta assinatura da App Store já está vinculada a outra conta do Lexaro."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Эта подписка App Store уже привязана к другому аккаунту Uni-Dictionary."
+            "value" : "Эта подписка App Store уже привязана к другому аккаунту Lexaro."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu App Store aboneliği zaten başka bir Uni-Dictionary hesabına bağlı."
+            "value" : "Bu App Store aboneliği zaten başka bir Lexaro hesabına bağlı."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この App Store サブスクリプションは、すでに別の Uni-Dictionary アカウントに紐づいています。"
+            "value" : "この App Store サブスクリプションは、すでに別の Lexaro アカウントに紐づいています。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 App Store 구독은 이미 다른 Uni-Dictionary 계정에 연결되어 있습니다."
+            "value" : "이 App Store 구독은 이미 다른 Lexaro 계정에 연결되어 있습니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 App Store 订阅已关联到另一个 Uni-Dictionary 账户。"
+            "value" : "此 App Store 订阅已关联到另一个 Lexaro 账户。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 App Store 訂閱已連結到另一個 Uni-Dictionary 帳號。"
+            "value" : "此 App Store 訂閱已連結到另一個 Lexaro 帳號。"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gói đăng ký App Store này đã được liên kết với một tài khoản Uni-Dictionary khác."
+            "value" : "Gói đăng ký App Store này đã được liên kết với một tài khoản Lexaro khác."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Langganan App Store ini sudah terhubung ke akun Uni-Dictionary lain."
+            "value" : "Langganan App Store ini sudah terhubung ke akun Lexaro lain."
           }
         }
       }
@@ -8839,85 +8839,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't reach Uni-Dictionary. Check your connection and try again."
+            "value" : "Couldn't reach Lexaro. Check your connection and try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se pudo conectar con Uni-Dictionary. Revisa tu conexión e inténtalo de nuevo."
+            "value" : "No se pudo conectar con Lexaro. Revisa tu conexión e inténtalo de nuevo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossible de joindre Uni-Dictionary. Vérifiez votre connexion et réessayez."
+            "value" : "Impossible de joindre Lexaro. Vérifiez votre connexion et réessayez."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary ist nicht erreichbar. Prüf deine Verbindung und versuch es erneut."
+            "value" : "Lexaro ist nicht erreichbar. Prüf deine Verbindung und versuch es erneut."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Impossibile raggiungere Uni-Dictionary. Controlla la connessione e riprova."
+            "value" : "Impossibile raggiungere Lexaro. Controlla la connessione e riprova."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não foi possível acessar o Uni-Dictionary. Verifique sua conexão e tente novamente."
+            "value" : "Não foi possível acessar o Lexaro. Verifique sua conexão e tente novamente."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Не удалось связаться с Uni-Dictionary. Проверьте подключение и попробуйте снова."
+            "value" : "Не удалось связаться с Lexaro. Проверьте подключение и попробуйте снова."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary'ye ulaşılamadı. Bağlantını kontrol edip tekrar dene."
+            "value" : "Lexaro'ye ulaşılamadı. Bağlantını kontrol edip tekrar dene."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary に接続できませんでした。通信環境を確認して、もう一度お試しください。"
+            "value" : "Lexaro に接続できませんでした。通信環境を確認して、もう一度お試しください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary에 연결할 수 없습니다. 네트워크 연결을 확인하고 다시 시도하세요."
+            "value" : "Lexaro에 연결할 수 없습니다. 네트워크 연결을 확인하고 다시 시도하세요."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无法连接到 Uni-Dictionary，请检查网络后重试。"
+            "value" : "无法连接到 Lexaro，请检查网络后重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無法連線到 Uni-Dictionary，請檢查網路連線後再試。"
+            "value" : "無法連線到 Lexaro，請檢查網路連線後再試。"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không thể kết nối với Uni-Dictionary. Hãy kiểm tra kết nối mạng rồi thử lại."
+            "value" : "Không thể kết nối với Lexaro. Hãy kiểm tra kết nối mạng rồi thử lại."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidak dapat terhubung ke Uni-Dictionary. Periksa koneksi Anda lalu coba lagi."
+            "value" : "Tidak dapat terhubung ke Lexaro. Periksa koneksi Anda lalu coba lagi."
           }
         }
       }
@@ -8928,85 +8928,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This build isn't connected to the Uni-Dictionary service."
+            "value" : "This build isn't connected to the Lexaro service."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta versión no está conectada al servicio de Uni-Dictionary."
+            "value" : "Esta versión no está conectada al servicio de Lexaro."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette version n'est pas connectée au service Uni-Dictionary."
+            "value" : "Cette version n'est pas connectée au service Lexaro."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Version ist nicht mit dem Uni-Dictionary-Dienst verbunden."
+            "value" : "Diese Version ist nicht mit dem Lexaro-Dienst verbunden."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questa versione non è collegata al servizio Uni-Dictionary."
+            "value" : "Questa versione non è collegata al servizio Lexaro."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta versão não está conectada ao serviço do Uni-Dictionary."
+            "value" : "Esta versão não está conectada ao serviço do Lexaro."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Эта сборка не подключена к сервису Uni-Dictionary."
+            "value" : "Эта сборка не подключена к сервису Lexaro."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu sürüm Uni-Dictionary hizmetine bağlı değil."
+            "value" : "Bu sürüm Lexaro hizmetine bağlı değil."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このビルドは Uni-Dictionary のサービスに接続されていません。"
+            "value" : "このビルドは Lexaro のサービスに接続されていません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 빌드는 Uni-Dictionary 서비스에 연결되어 있지 않습니다."
+            "value" : "이 빌드는 Lexaro 서비스에 연결되어 있지 않습니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此版本未连接到 Uni-Dictionary 服务。"
+            "value" : "此版本未连接到 Lexaro 服务。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此版本未連線到 Uni-Dictionary 服務。"
+            "value" : "此版本未連線到 Lexaro 服務。"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bản dựng này chưa được kết nối với dịch vụ Uni-Dictionary."
+            "value" : "Bản dựng này chưa được kết nối với dịch vụ Lexaro."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versi ini tidak terhubung ke layanan Uni-Dictionary."
+            "value" : "Versi ini tidak terhubung ke layanan Lexaro."
           }
         }
       }
@@ -12954,85 +12954,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See Uni-Dictionary Pro"
+            "value" : "See Lexaro Pro"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver Uni-Dictionary Pro"
+            "value" : "Ver Lexaro Pro"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Découvrir Uni-Dictionary Pro"
+            "value" : "Découvrir Lexaro Pro"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro ansehen"
+            "value" : "Lexaro Pro ansehen"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scopri Uni-Dictionary Pro"
+            "value" : "Scopri Lexaro Pro"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conheça o Uni-Dictionary Pro"
+            "value" : "Conheça o Lexaro Pro"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Узнать об Uni-Dictionary Pro"
+            "value" : "Узнать об Lexaro Pro"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro'ya göz at"
+            "value" : "Lexaro Pro'ya göz at"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro を見る"
+            "value" : "Lexaro Pro を見る"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro 보기"
+            "value" : "Lexaro Pro 보기"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "了解 Uni-Dictionary Pro"
+            "value" : "了解 Lexaro Pro"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "了解 Uni-Dictionary Pro"
+            "value" : "了解 Lexaro Pro"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Xem Uni-Dictionary Pro"
+            "value" : "Xem Lexaro Pro"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lihat Uni-Dictionary Pro"
+            "value" : "Lihat Lexaro Pro"
           }
         }
       }
@@ -13933,85 +13933,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welcome to Uni-Dictionary"
+            "value" : "Welcome to Lexaro"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Te damos la bienvenida a Uni-Dictionary"
+            "value" : "Te damos la bienvenida a Lexaro"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bienvenue dans Uni-Dictionary"
+            "value" : "Bienvenue dans Lexaro"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Willkommen bei Uni-Dictionary"
+            "value" : "Willkommen bei Lexaro"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Benvenuto in Uni-Dictionary"
+            "value" : "Benvenuto in Lexaro"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Boas-vindas ao Uni-Dictionary"
+            "value" : "Boas-vindas ao Lexaro"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добро пожаловать в Uni-Dictionary"
+            "value" : "Добро пожаловать в Lexaro"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary'ye hoş geldin"
+            "value" : "Lexaro'ye hoş geldin"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary へようこそ"
+            "value" : "Lexaro へようこそ"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary에 오신 것을 환영합니다"
+            "value" : "Lexaro에 오신 것을 환영합니다"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "欢迎使用 Uni-Dictionary"
+            "value" : "欢迎使用 Lexaro"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "歡迎使用 Uni-Dictionary"
+            "value" : "歡迎使用 Lexaro"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chào mừng đến với Uni-Dictionary"
+            "value" : "Chào mừng đến với Lexaro"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selamat datang di Uni-Dictionary"
+            "value" : "Selamat datang di Lexaro"
           }
         }
       }
@@ -14022,85 +14022,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your account already has Uni-Dictionary Pro."
+            "value" : "Your account already has Lexaro Pro."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu cuenta ya tiene Uni-Dictionary Pro."
+            "value" : "Tu cuenta ya tiene Lexaro Pro."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre compte dispose déjà d'Uni-Dictionary Pro."
+            "value" : "Votre compte dispose déjà d'Lexaro Pro."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dein Konto hat bereits Uni-Dictionary Pro."
+            "value" : "Dein Konto hat bereits Lexaro Pro."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il tuo account ha già Uni-Dictionary Pro."
+            "value" : "Il tuo account ha già Lexaro Pro."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sua conta já tem o Uni-Dictionary Pro."
+            "value" : "Sua conta já tem o Lexaro Pro."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В вашем аккаунте уже есть Uni-Dictionary Pro."
+            "value" : "В вашем аккаунте уже есть Lexaro Pro."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hesabında zaten Uni-Dictionary Pro var."
+            "value" : "Hesabında zaten Lexaro Pro var."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このアカウントはすでに Uni-Dictionary Pro です。"
+            "value" : "このアカウントはすでに Lexaro Pro です。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 계정은 이미 Uni-Dictionary Pro를 사용 중입니다."
+            "value" : "이 계정은 이미 Lexaro Pro를 사용 중입니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的账户已开通 Uni-Dictionary Pro。"
+            "value" : "你的账户已开通 Lexaro Pro。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的帳號已開通 Uni-Dictionary Pro。"
+            "value" : "你的帳號已開通 Lexaro Pro。"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tài khoản của bạn đã có Uni-Dictionary Pro."
+            "value" : "Tài khoản của bạn đã có Lexaro Pro."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akun Anda sudah memiliki Uni-Dictionary Pro."
+            "value" : "Akun Anda sudah memiliki Lexaro Pro."
           }
         }
       }
@@ -15535,85 +15535,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We couldn't find an active Uni-Dictionary Pro subscription for this Apple Account."
+            "value" : "We couldn't find an active Lexaro Pro subscription for this Apple Account."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No encontramos ninguna suscripción activa a Uni-Dictionary Pro para esta cuenta de Apple."
+            "value" : "No encontramos ninguna suscripción activa a Lexaro Pro para esta cuenta de Apple."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun abonnement Uni-Dictionary Pro actif n'a été trouvé pour ce compte Apple."
+            "value" : "Aucun abonnement Lexaro Pro actif n'a été trouvé pour ce compte Apple."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für diesen Apple Account wurde kein aktives Uni-Dictionary Pro-Abo gefunden."
+            "value" : "Für diesen Apple Account wurde kein aktives Lexaro Pro-Abo gefunden."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non abbiamo trovato un abbonamento Uni-Dictionary Pro attivo per questo account Apple."
+            "value" : "Non abbiamo trovato un abbonamento Lexaro Pro attivo per questo account Apple."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não encontramos uma assinatura ativa do Uni-Dictionary Pro para esta Conta Apple."
+            "value" : "Não encontramos uma assinatura ativa do Lexaro Pro para esta Conta Apple."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для этого Аккаунта Apple не найдено активной подписки Uni-Dictionary Pro."
+            "value" : "Для этого Аккаунта Apple не найдено активной подписки Lexaro Pro."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu Apple Hesabı için etkin bir Uni-Dictionary Pro aboneliği bulunamadı."
+            "value" : "Bu Apple Hesabı için etkin bir Lexaro Pro aboneliği bulunamadı."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この Apple アカウントで有効な Uni-Dictionary Pro のサブスクリプションが見つかりませんでした。"
+            "value" : "この Apple アカウントで有効な Lexaro Pro のサブスクリプションが見つかりませんでした。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 Apple 계정에서 활성화된 Uni-Dictionary Pro 구독을 찾지 못했습니다."
+            "value" : "이 Apple 계정에서 활성화된 Lexaro Pro 구독을 찾지 못했습니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未找到此 Apple 账户下有效的 Uni-Dictionary Pro 订阅。"
+            "value" : "未找到此 Apple 账户下有效的 Lexaro Pro 订阅。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "找不到此 Apple 帳號下有效的 Uni-Dictionary Pro 訂閱。"
+            "value" : "找不到此 Apple 帳號下有效的 Lexaro Pro 訂閱。"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không tìm thấy gói Uni-Dictionary Pro đang hoạt động cho Tài khoản Apple này."
+            "value" : "Không tìm thấy gói Lexaro Pro đang hoạt động cho Tài khoản Apple này."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tidak ditemukan langganan Uni-Dictionary Pro aktif untuk Akun Apple ini."
+            "value" : "Tidak ditemukan langganan Lexaro Pro aktif untuk Akun Apple ini."
           }
         }
       }
@@ -16247,85 +16247,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro is active on your account."
+            "value" : "Lexaro Pro is active on your account."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro está activo en tu cuenta."
+            "value" : "Lexaro Pro está activo en tu cuenta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro est actif sur votre compte."
+            "value" : "Lexaro Pro est actif sur votre compte."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro ist für dein Konto aktiv."
+            "value" : "Lexaro Pro ist für dein Konto aktiv."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro è attivo sul tuo account."
+            "value" : "Lexaro Pro è attivo sul tuo account."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Uni-Dictionary Pro está ativo na sua conta."
+            "value" : "O Lexaro Pro está ativo na sua conta."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro активен в вашем аккаунте."
+            "value" : "Lexaro Pro активен в вашем аккаунте."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro hesabında etkin."
+            "value" : "Lexaro Pro hesabında etkin."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アカウントで Uni-Dictionary Pro が有効になりました。"
+            "value" : "アカウントで Lexaro Pro が有効になりました。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "계정에서 Uni-Dictionary Pro가 활성화되었습니다."
+            "value" : "계정에서 Lexaro Pro가 활성화되었습니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的账户已启用 Uni-Dictionary Pro。"
+            "value" : "你的账户已启用 Lexaro Pro。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的帳號已啟用 Uni-Dictionary Pro。"
+            "value" : "你的帳號已啟用 Lexaro Pro。"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro đang hoạt động trên tài khoản của bạn."
+            "value" : "Lexaro Pro đang hoạt động trên tài khoản của bạn."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro aktif di akun Anda."
+            "value" : "Lexaro Pro aktif di akun Anda."
           }
         }
       }
@@ -17048,85 +17048,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary *Pro*"
+            "value" : "Lexaro *Pro*"
           }
         }
       }
@@ -17781,85 +17781,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have Uni-Dictionary Pro"
+            "value" : "You have Lexaro Pro"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tienes Uni-Dictionary Pro"
+            "value" : "Tienes Lexaro Pro"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous avez Uni-Dictionary Pro"
+            "value" : "Vous avez Lexaro Pro"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast Uni-Dictionary Pro"
+            "value" : "Du hast Lexaro Pro"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hai Uni-Dictionary Pro"
+            "value" : "Hai Lexaro Pro"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você tem o Uni-Dictionary Pro"
+            "value" : "Você tem o Lexaro Pro"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "У вас есть Uni-Dictionary Pro"
+            "value" : "У вас есть Lexaro Pro"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro'n var"
+            "value" : "Lexaro Pro'n var"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro をご利用中です"
+            "value" : "Lexaro Pro をご利用中です"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary Pro 사용 중"
+            "value" : "Lexaro Pro 사용 중"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你已开通 Uni-Dictionary Pro"
+            "value" : "你已开通 Lexaro Pro"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你已開通 Uni-Dictionary Pro"
+            "value" : "你已開通 Lexaro Pro"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bạn đang dùng Uni-Dictionary Pro"
+            "value" : "Bạn đang dùng Lexaro Pro"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anda memiliki Uni-Dictionary Pro"
+            "value" : "Anda memiliki Lexaro Pro"
           }
         }
       }
@@ -20184,85 +20184,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary answers are written by Claude, an AI model by Anthropic, and can contain mistakes."
+            "value" : "Lexaro answers are written by Claude, an AI model by Anthropic, and can contain mistakes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las respuestas de Uni-Dictionary las escribe Claude, un modelo de IA de Anthropic, y pueden contener errores."
+            "value" : "Las respuestas de Lexaro las escribe Claude, un modelo de IA de Anthropic, y pueden contener errores."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les réponses d'Uni-Dictionary sont rédigées par Claude, un modèle d'IA d'Anthropic, et peuvent contenir des erreurs."
+            "value" : "Les réponses d'Lexaro sont rédigées par Claude, un modèle d'IA d'Anthropic, et peuvent contenir des erreurs."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Antworten von Uni-Dictionary schreibt Claude, ein KI-Modell von Anthropic. Sie können Fehler enthalten."
+            "value" : "Die Antworten von Lexaro schreibt Claude, ein KI-Modell von Anthropic. Sie können Fehler enthalten."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le risposte di Uni-Dictionary sono scritte da Claude, un modello di IA di Anthropic, e possono contenere errori."
+            "value" : "Le risposte di Lexaro sono scritte da Claude, un modello di IA di Anthropic, e possono contenere errori."
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As respostas do Uni-Dictionary são escritas pelo Claude, um modelo de IA da Anthropic, e podem conter erros."
+            "value" : "As respostas do Lexaro são escritas pelo Claude, um modelo de IA da Anthropic, e podem conter erros."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ответы Uni-Dictionary пишет Claude — ИИ-модель компании Anthropic. В них возможны ошибки."
+            "value" : "Ответы Lexaro пишет Claude — ИИ-модель компании Anthropic. В них возможны ошибки."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary yanıtlarını Anthropic'in yapay zekâ modeli Claude yazar ve hatalar içerebilir."
+            "value" : "Lexaro yanıtlarını Anthropic'in yapay zekâ modeli Claude yazar ve hatalar içerebilir."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary の回答は Anthropic の AI モデル Claude が作成しており、誤りを含む場合があります。"
+            "value" : "Lexaro の回答は Anthropic の AI モデル Claude が作成しており、誤りを含む場合があります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary의 답변은 Anthropic의 AI 모델인 Claude가 작성하며 오류가 있을 수 있습니다."
+            "value" : "Lexaro의 답변은 Anthropic의 AI 모델인 Claude가 작성하며 오류가 있을 수 있습니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary 的回答由 Anthropic 的 AI 模型 Claude 撰写，可能存在错误。"
+            "value" : "Lexaro 的回答由 Anthropic 的 AI 模型 Claude 撰写，可能存在错误。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uni-Dictionary 的回答由 Anthropic 的 AI 模型 Claude 撰寫，可能有錯誤。"
+            "value" : "Lexaro 的回答由 Anthropic 的 AI 模型 Claude 撰寫，可能有錯誤。"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Câu trả lời của Uni-Dictionary do Claude, một mô hình AI của Anthropic, viết và có thể có sai sót."
+            "value" : "Câu trả lời của Lexaro do Claude, một mô hình AI của Anthropic, viết và có thể có sai sót."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jawaban Uni-Dictionary ditulis oleh Claude, model AI dari Anthropic, dan bisa mengandung kesalahan."
+            "value" : "Jawaban Lexaro ditulis oleh Claude, model AI dari Anthropic, dan bisa mengandung kesalahan."
           }
         }
       }

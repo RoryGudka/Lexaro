@@ -37,7 +37,7 @@ export default function DictionaryApp() {
   );
 
   useEffect(() => {
-    document.title = query ? `${query} · Uni-Dictionary` : "Uni-Dictionary";
+    document.title = query ? `${query} · Lexaro` : "Lexaro";
   }, [query]);
 
   // Wait for the visitor's settings and UI language so English copy doesn't flash first.

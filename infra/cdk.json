@@ -12,7 +12,7 @@
     "stages": {
       "staging": {
         "allowedOrigins": [
-          "https://staging.uni-dictionary.com",
+          "https://staging.lexaro.app",
           "http://localhost:3000"
         ],
         "monthlyBudgetUsd": 15
@@ -22,8 +22,8 @@
         "monthlyBudgetUsd": 25,
         "reservedConcurrency": 0,
         "allowedOrigins": [
-          "https://www.uni-dictionary.com",
-          "https://uni-dictionary.com"
+          "https://lexaro.app",
+          "https://www.lexaro.app"
         ]
       }
     },

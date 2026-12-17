@@ -72,7 +72,7 @@ const DAILY_MESSAGES: Record<Plan, string> = {
 };
 
 const capacityError = () =>
-  new AppError("CAPACITY", "Uni-Dictionary is at capacity right now. Please try again later.");
+  new AppError("CAPACITY", "Lexaro is at capacity right now. Please try again later.");
 
 const monthlyLimitError = () =>
   new AppError("MONTHLY_LIMIT", "You've used this month's Pro allowance. It resets on the 1st (UTC).");
