@@ -14,17 +14,22 @@ export default function Wordmark() {
           display: "grid",
           placeItems: "center",
           bgcolor: "primary.main",
-          color: "primary.contrastText",
-          fontFamily: SERIF_STACK,
-          fontStyle: "italic",
-          fontWeight: 600,
-          fontSize: 19,
-          lineHeight: 1,
-          pb: "2px",
           boxShadow: "inset 0 -2px 0 rgba(0,0,0,0.15)",
         }}
       >
-        u
+        {/* The brush 語 from the app icon, as a mask so it takes the theme's contrast colour. */}
+        <Box
+          sx={{
+            width: 23,
+            height: 19,
+            mb: "1px",
+            bgcolor: "primary.contrastText",
+            maskImage: "url(/brand/go-glyph.png)",
+            maskSize: "contain",
+            maskRepeat: "no-repeat",
+            maskPosition: "center",
+          }}
+        />
       </Box>
       <Typography
         component="span"

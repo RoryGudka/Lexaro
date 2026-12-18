@@ -7,6 +7,7 @@ import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import Providers from "@/_components/Providers";
 import Script from "next/script";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, socialMetadata } from "@/_lib/seo";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
@@ -35,34 +36,32 @@ const notoSerifJP = Noto_Serif_JP({
 const isProduction = process.env.NEXT_PUBLIC_ENVIRONMENT === "production";
 
 export const metadata: Metadata = {
-  title: `Lexaro`,
-  description: `Look up any word, phrase or sentence in the language you are learning. Clear definitions, natural examples and word-by-word breakdowns, powered by Claude.`,
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     "dictionary",
-    "language learning",
     "AI dictionary",
+    "language learning",
     "translation",
-    "foreign languages",
+    "sentence translator",
+    "word breakdown",
+    "grammar explanations",
+    "example sentences",
+    "Japanese dictionary",
+    "Spanish dictionary",
+    "French dictionary",
+    "Korean dictionary",
+    "Chinese dictionary",
+    "German dictionary",
   ],
   authors: [{ name: "Rory Gudka" }],
-  metadataBase: new URL("https://lexaro.app"),
-  openGraph: {
-    title: "Lexaro",
-    description:
-      "Look up any word, phrase or sentence in the language you are learning. Clear definitions, natural examples and word-by-word breakdowns, powered by Claude.",
-    type: "website",
-    locale: "en_US",
-    siteName: "Lexaro",
-    url: "https://lexaro.app",
-    images: [{ url: "https://lexaro.app/og-image.jpg" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Lexaro",
-    description:
-      "Look up any word, phrase or sentence in the language you are learning. Clear definitions, natural examples and word-by-word breakdowns, powered by Claude.",
-    creator: "@rorygudka",
-  },
+  creator: "Rory Gudka",
+  publisher: SITE_NAME,
+  category: "education",
+  alternates: { canonical: "/" },
+  ...socialMetadata(SITE_TITLE, SITE_DESCRIPTION, "/"),
   // Only production is indexed; staging (and local) tell crawlers to stay away.
   robots: {
     index: isProduction,
@@ -80,14 +79,18 @@ export const metadata: Metadata = {
     yandex: "a8e159fbfdcd9c9a",
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/icons/icon-512x512.png",
-    shortcut: "/icons/icon-512x512.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icons/icon-192x192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icons/icon-512x512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180" },
+    shortcut: "/favicon.ico",
   },
-  applicationName: "Lexaro",
-  generator: "Next.js",
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
+  // Stops iOS Safari turning example sentences with numbers into phone links.
+  formatDetection: { telephone: false, email: false, address: false },
   referrer: "origin-when-cross-origin",
-  category: "education",
 };
 
 export const viewport: Viewport = {
