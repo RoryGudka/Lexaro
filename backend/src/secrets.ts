@@ -6,9 +6,18 @@ export interface AppSecrets {
   ANTHROPIC_API_KEY?: string;
   /** App Store Connect In-App Purchase key (.p8 contents, PEM). */
   APPLE_APP_STORE_PRIVATE_KEY?: string;
+  /** Stripe secret or restricted key (sk_/rk_, test mode on staging). */
+  STRIPE_SECRET_KEY?: string;
+  /** Signing secret (whsec_...) of the Stripe webhook endpoint for this stage. */
+  STRIPE_WEBHOOK_SECRET?: string;
 }
 
-const SECRET_NAMES: (keyof AppSecrets)[] = ["ANTHROPIC_API_KEY", "APPLE_APP_STORE_PRIVATE_KEY"];
+const SECRET_NAMES: (keyof AppSecrets)[] = [
+  "ANTHROPIC_API_KEY",
+  "APPLE_APP_STORE_PRIVATE_KEY",
+  "STRIPE_SECRET_KEY",
+  "STRIPE_WEBHOOK_SECRET",
+];
 
 /** Re-read periodically so rotating a secret doesn't require a redeploy. */
 const TTL_MS = 5 * 60 * 1000;

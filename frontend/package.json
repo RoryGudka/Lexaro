@@ -16,6 +16,7 @@
     "@mui/icons-material": "^6.5.0",
     "@mui/material": "^6.5.0",
     "@mui/material-nextjs": "^6.5.0",
+    "@stripe/stripe-js": "^10.5.1",
     "aws-amplify": "^6.22.2",
     "next": "15.5.28",
     "next-sitemap": "^4.2.3",

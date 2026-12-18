@@ -45,9 +45,9 @@ App Review also installs with a sandbox receipt, so reviewers get `sandbox_defau
    | `APPLE_APP_STORE_PRIVATE_KEY` | secret | In-App Purchase key `.p8` contents | same key |
    | `APPLE_APP_STORE_ISSUER_ID`, `APPLE_APP_STORE_KEY_ID` | variable | from the In-App Purchase key | same |
    | `APPLE_APP_APPLE_ID` | variable | optional | **required**: the app's numeric Apple ID |
-   | `STRIPE_SECRET_KEY` | secret | `sk_test_…` | `sk_live_…` (or a restricted key) |
+   | `STRIPE_SECRET_KEY` | secret | test-mode restricted key `rk_test_…` (section 4) | live-mode restricted key `rk_live_…` |
    | `STRIPE_PRICE_ID_MONTHLY`, `STRIPE_PRICE_ID_YEARLY` | variable | test-mode price ids | live price ids |
-   | `STRIPE_WEBHOOK_SECRET` | secret | later, once Stripe checkout is built | later |
+   | `STRIPE_WEBHOOK_SECRET` | secret | `whsec_…` of the test-mode webhook endpoint | `whsec_…` of the live one |
    | `BUDGET_ALERT_EMAIL` | variable | optional | recommended |
 
    Optional, in either environment:
@@ -55,8 +55,9 @@ App Review also installs with a sandbox receipt, so reviewers get `sandbox_defau
    - `ALLOWED_ORIGINS`. It overrides `infra/cdk.json`. Staging already allows `https://staging.lexaro.app` and `http://localhost:3000`; production allows `https://lexaro.app` and `https://www.lexaro.app`.
    - `GOOGLE_CLIENT_ID` (variable) with `GOOGLE_CLIENT_SECRET` (secret).
    - `CLAUDE_MODEL`, `LIMIT_*`, `RATE_LIMIT_*`, `MONTHLY_BUDGET_USD`, `RESERVED_CONCURRENCY`.
+   - Stripe: `STRIPE_TRIAL_DAYS_YEARLY` (default `7`; `0` turns the web trial off), `STRIPE_AUTOMATIC_TAX` (`true` once Stripe Tax is set up), `STRIPE_PORTAL_CONFIGURATION_ID` (default: the Dashboard's default portal configuration), `SITE_URL` (where hosted checkout returns; defaults to the stage's first allowed origin).
 
-   Nothing is read from `main`; the Stripe values are stored but unused until Stripe checkout is built.
+   Nothing is read from `main`. Without `STRIPE_SECRET_KEY` and both price ids, web checkout is off: `/pro` says checkout isn't available and the iOS app offers In-App Purchase only.
 4. Add these at the repository level (Settings › Secrets and variables › Actions); they're used by iOS Release:
    - Secrets:
      - `APP_STORE_CONNECT_API_KEY`: an App Store Connect **API** key `.p8` with the App Manager role. This is a different key from the In-App Purchase key.
@@ -96,12 +97,45 @@ Environment variables (Production scope in each project; values from the Infra D
 | `NEXT_PUBLIC_COGNITO_CLIENT_ID` | staging `UserPoolClientId` | production `UserPoolClientId` |
 | `NEXT_PUBLIC_COGNITO_DOMAIN` | staging `AuthDomain` (only with Google) | production `AuthDomain` (only with Google) |
 | `NEXT_PUBLIC_ENVIRONMENT` | `staging` (no analytics, `noindex`) | `production` (analytics and indexing on) |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | `pk_test_…` | `pk_live_…` |
 | `NEXT_PUBLIC_APP_STORE_URL` | optional | App Store link once live |
 | `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `GA_MEASUREMENT_ID` | not needed | your analytics |
 
 **Local frontend against staging:** copy the staging values into `frontend/.env.local` (with `NEXT_PUBLIC_ENVIRONMENT=staging`). `http://localhost:3000` is already an allowed origin on staging.
 
-### 4. App Store Connect
+### 4. Stripe
+
+Lexaro Pro is sold on the web with Stripe Checkout: embedded in `/pro` on the website, and as Stripe's hosted page opened in Safari from the iOS app on the US App Store, where Apple allows linking out to web purchases. Elsewhere the app sells In-App Purchase only. Staging uses **test mode** and production **live mode**. The two modes have separate products, keys, webhooks and portal settings, so do each step once per mode.
+
+1. **Product and prices.** Product Catalog › Add product, **Lexaro Pro**, with two recurring prices: **$6.99 / month** and **$59.99 / year**. Don't add a trial to the prices. Lexaro adds a 7-day trial to yearly checkouts itself, only for accounts that have never subscribed (on the web or the App Store). Put the price ids (`price_…`) in `STRIPE_PRICE_ID_MONTHLY` and `STRIPE_PRICE_ID_YEARLY`.
+2. **Restricted key.** Developers › API keys › Create restricted key, then pick custom permissions:
+
+   | Resource | Permission |
+   |---|---|
+   | Checkout Sessions | Write |
+   | Customers | Write |
+   | Subscriptions | Write (deleting an account cancels its subscription) |
+   | Customer portal | Write |
+   | Prices, Products, Invoices | Read |
+
+   Everything else stays None. Store it as `STRIPE_SECRET_KEY`.
+3. **Webhook.** Run Infra Deploy once so the stage has a `StripeWebhookUrl` output (the summary prints it). Then go to Developers › Webhooks › Add destination with that URL, your account's events, and these events:
+   - `checkout.session.completed`
+   - `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`
+   - `invoice.paid`, `invoice.payment_failed`
+
+   Copy the signing secret into `STRIPE_WEBHOOK_SECRET` and run Infra Deploy again (or `deploy.mjs --secrets-only`). The API picks it up within 5 minutes.
+4. **Customer portal.** Settings › Billing › Customer portal: allow updating payment methods, viewing invoices and cancelling (at period end). Optionally allow switching between the two prices. "Manage subscription" on the web and in the app opens this portal for Stripe subscribers.
+5. **Publishable key.** Add `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` to the Vercel project (section 3) and redeploy the site.
+6. **Optional:**
+   - Stripe Tax: add your registrations, then set `STRIPE_AUTOMATIC_TAX=true`.
+   - Branding: Settings › Branding sets the logo on the hosted checkout page used by iOS. The embedded checkout already uses Lexaro's colours.
+
+**Testing on staging:** pay with `4242 4242 4242 4242`, any future expiry and any CVC. Local API: `stripe listen --forward-to localhost:8788/v1/webhooks/stripe` prints a `whsec_…` for `backend/.env`.
+
+**iOS return pages.** After hosted checkout, Stripe returns to `<site>/checkout/success` or `/checkout/cancel`. Those pages open `lexaro://checkout-success` or `lexaro://checkout-cancel` to bring the app back. On staging the site is behind Vercel Authentication, so Safari may show the Vercel login instead. That's harmless: switching back to the app confirms the purchase too.
+
+### 5. App Store Connect
 
 1. Create the app (bundle id `com.lexaro.app`) and the subscription group **Lexaro Pro** with `com.lexaro.pro.monthly` ($8.99) and `com.lexaro.pro.yearly` ($69.99, 1-week free trial). One set of products serves both environments.
 2. Generate an In-App Purchase key under Users and Access › Integrations › In-App Purchase. It provides the `APPLE_APP_STORE_*` values in both GitHub environments.
@@ -110,6 +144,6 @@ Environment variables (Production scope in each project; values from the Infra D
    - **Sandbox Server URL** to the staging `AppleNotificationUrl` output.
 4. Create sandbox testers (Users and Access › Sandbox) for TestFlight purchase testing.
 
-### 5. Releasing iOS
+### 6. Releasing iOS
 
 Actions › iOS Release › Run workflow. Enter the marketing version and pick `sandbox_default`. Both stacks must be deployed first; staging is optional, and without it TestFlight uses production. The build appears in TestFlight. Submit that same build for review when it's ready.

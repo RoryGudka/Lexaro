@@ -37,8 +37,10 @@ Net per subscriber: 15% Small Business rate → $7.64 / mo, $59.49 / yr; 30% rat
 $48.99 / yr. Worst case (allowance fully used) costs $12/mo in AI; realistic heavy users use ~50%
 ($6), median 10–20% ($1.20–$2.40). Profitable for heavy users at the 15% rate.
 Yearly gets a 1-week free trial (introductory offer, configured in App Store Connect).
-Web checkout (Stripe at the reference price) is NOT built yet; web shows Pro status for
-accounts that subscribed on iOS.
+Web checkout (Stripe at the reference price) is built: Stripe Embedded Checkout on `/pro`,
+and in the iOS app on the US storefront, Stripe's hosted page opened in Safari, with In-App
+Purchase as the secondary option (In-App Purchase only elsewhere). Yearly web subscriptions get a
+7-day trial for accounts that never subscribed anywhere. Setup: docs/ENVIRONMENTS.md, section 4.
 
 Product IDs (App Store Connect, subscription group "Lexaro Pro"):
 `com.lexaro.pro.monthly`, `com.lexaro.pro.yearly` ("year" in the id marks yearly).
@@ -51,8 +53,9 @@ export type Plan = "guest" | "free" | "pro";
 
 export interface Entitlement {
   plan: Plan;                      // "free" or "pro" for signed-in users
-  source?: "app_store";            // when plan === "pro"
-  productId?: string;
+  source?: "app_store" | "stripe"; // when plan === "pro"
+  productId?: string;              // App Store product id or Stripe price id
+  interval?: "month" | "year";
   /** ISO; end of the current paid period. */
   expiresAt?: string;
   /** False when the user turned off auto-renew (still Pro until expiresAt). */

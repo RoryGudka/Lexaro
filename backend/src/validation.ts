@@ -1,4 +1,4 @@
-import type { AppleVerifyRequest, AskRequest, LookupRequest, Profile } from "./contract";
+import type { AppleVerifyRequest, AskRequest, CheckoutRequest, LookupRequest, PortalRequest, Profile } from "./contract";
 
 import { AppError } from "./errors";
 import { z } from "zod";
@@ -38,6 +38,13 @@ export const appleVerifySchema = z.object({ signedTransaction: jws });
 
 export const appleNotificationSchema = z.object({ signedPayload: jws });
 
+export const checkoutSchema = z.object({
+  interval: z.enum(["month", "year"]),
+  uiMode: z.enum(["embedded", "hosted"]).optional(),
+});
+
+export const portalSchema = z.object({ returnUrl: z.string().trim().url().max(2000).optional() });
+
 export const parse = <T>(schema: z.ZodType<T>, value: unknown): T => {
   const result = schema.safeParse(value);
   if (!result.success) {
@@ -63,3 +70,5 @@ type _Profile = Assert<z.infer<typeof profileSchema> extends Profile ? true : fa
 type _Lookup = Assert<z.infer<typeof lookupRequestSchema> extends LookupRequest ? true : false>;
 type _Ask = Assert<z.infer<typeof askSchema> extends AskRequest ? true : false>;
 type _AppleVerify = Assert<z.infer<typeof appleVerifySchema> extends AppleVerifyRequest ? true : false>;
+type _Checkout = Assert<z.infer<typeof checkoutSchema> extends CheckoutRequest ? true : false>;
+type _Portal = Assert<z.infer<typeof portalSchema> extends PortalRequest ? true : false>;

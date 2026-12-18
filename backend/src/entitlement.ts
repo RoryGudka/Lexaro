@@ -10,9 +10,12 @@ import { store } from "./db";
 /*
  * Entitlements: what a signed-in user has paid for. The server is the source of truth:
  * StoreKit transactions are verified with Apple and re-checked against the App Store
- * Server API; App Store Server Notifications keep the stored state current.
+ * Server API; App Store Server Notifications keep the stored state current. Stripe (web
+ * checkout) is stored alongside by billing.ts. Either provider grants Pro; when both are
+ * active, the one that runs longer wins.
  *
- *   USER#<sub>  / ENTITLEMENT  StoredEntitlement
+ *   USER#<sub>  / ENTITLEMENT  StoredEntitlement (App Store)
+ *   USER#<sub>  / STRIPE       StripeDoc (billing.ts)
  *   APPLE#<otid> / OWNER       { userId } (or a tombstone after the user deleted their data)
  */
 
@@ -60,9 +63,19 @@ interface OwnerDoc {
   deletedAt?: string;
 }
 
-const FREE: Entitlement = { plan: "free" };
+/** Stripe customer and subscription state for a user (written by billing.ts). */
+export interface StripeDoc {
+  customerId: string;
+  entitlement: Entitlement;
+  /** The customer has had a subscription before (no second free trial). */
+  hadSubscription?: boolean;
+  updatedAt: string;
+}
+
+export const FREE: Entitlement = { plan: "free" };
 
 const entitlementKey = (userId: string) => [`USER#${userId}`, "ENTITLEMENT"] as const;
+export const stripeKey = (userId: string) => [`USER#${userId}`, "STRIPE"] as const;
 const ownerKey = (originalTransactionId: string) => [`APPLE#${originalTransactionId}`, "OWNER"] as const;
 
 const sameId = (a: string | undefined, b: string) => !!a && a.toLowerCase() === b.toLowerCase();
@@ -107,33 +120,51 @@ export const entitlementFromStatuses = (
   const expiresAt = effectiveExpiry(latest);
   if (expiresAt <= now) return FREE;
 
+  const productId = latest.transaction.productId;
   return {
     plan: "pro",
     source: "app_store",
-    productId: latest.transaction.productId,
+    productId,
+    interval: productId?.toLowerCase().includes("year") ? "year" : "month",
     expiresAt: new Date(expiresAt).toISOString(),
     willRenew: latest.renewal ? latest.renewal.autoRenewStatus === 1 : undefined,
   };
 };
 
 /** A stored Pro entitlement lapses on its own once expiresAt passes. */
-const effective = (entitlement: Entitlement, now = Date.now()): Entitlement => {
-  if (entitlement.plan !== "pro") return FREE;
+const effective = (entitlement: Entitlement | undefined, now = Date.now()): Entitlement => {
+  if (entitlement?.plan !== "pro") return FREE;
   if (!entitlement.expiresAt || Date.parse(entitlement.expiresAt) <= now) return FREE;
   return entitlement;
 };
+
+/** The longer-running of the providers' Pro entitlements, or free. */
+export const combineEntitlements = (entitlements: (Entitlement | undefined)[], now = Date.now()): Entitlement =>
+  entitlements
+    .map((entitlement) => effective(entitlement, now))
+    .filter((entitlement) => entitlement.plan === "pro")
+    .sort((a, b) => Date.parse(b.expiresAt ?? "") - Date.parse(a.expiresAt ?? ""))[0] ?? FREE;
 
 /* ------------------------------------------------------------------ */
 /* Storage, with a short in-process cache (one read per user per ~30s) */
 /* ------------------------------------------------------------------ */
 
-const CACHE_MS = 30_000;
-const cache = new Map<string, { value: StoredEntitlement | null; expiresAt: number }>();
+interface StoredState {
+  apple: StoredEntitlement | null;
+  stripe: StripeDoc | null;
+}
 
-const readStored = async (userId: string): Promise<StoredEntitlement | null> => {
+const CACHE_MS = 30_000;
+const cache = new Map<string, { value: StoredState; expiresAt: number }>();
+
+const readStored = async (userId: string): Promise<StoredState> => {
   const hit = cache.get(userId);
   if (hit && hit.expiresAt > Date.now()) return hit.value;
-  const value = await store.getDoc<StoredEntitlement>(...entitlementKey(userId));
+  const [apple, stripe] = await Promise.all([
+    store.getDoc<StoredEntitlement>(...entitlementKey(userId)),
+    store.getDoc<StripeDoc>(...stripeKey(userId)),
+  ]);
+  const value = { apple, stripe };
   if (cache.size > 10_000) cache.clear();
   cache.set(userId, { value, expiresAt: Date.now() + CACHE_MS });
   return value;
@@ -144,9 +175,13 @@ export const invalidateEntitlement = (userId: string) => {
 };
 
 export const getEntitlement = async (userId: string): Promise<Entitlement> => {
-  const stored = await readStored(userId);
-  return stored ? effective(stored.entitlement) : FREE;
+  const { apple, stripe } = await readStored(userId);
+  return combineEntitlements([apple?.entitlement, stripe?.entitlement]);
 };
+
+/** Whether the user ever had an App Store subscription stored (used to withhold a second free trial). */
+export const hasAppStoreHistory = async (userId: string): Promise<boolean> =>
+  !!(await readStored(userId)).apple?.originalTransactionId;
 
 export const getPlan = async (userId: string): Promise<"free" | "pro"> =>
   (await getEntitlement(userId)).plan === "pro" ? "pro" : "free";

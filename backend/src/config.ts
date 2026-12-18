@@ -19,8 +19,10 @@ const list = (name: string, fallback: string[] = []) => {
     .filter(Boolean);
 };
 
+const stage = env.STAGE ?? "staging";
+
 export const config = {
-  stage: env.STAGE ?? "staging",
+  stage,
   /** DynamoDB table. When empty (local dev) an in-memory store is used instead. */
   tableName: env.TABLE_NAME ?? "",
   /** Secrets Manager secret holding the Anthropic key. Falls back to process.env when unset. */
@@ -33,6 +35,7 @@ export const config = {
     clientId: env.COGNITO_CLIENT_ID ?? "",
   },
   maxBodyBytes: 64 * 1024,
+  maxWebhookBodyBytes: 1024 * 1024,
   /** The Claude model that serves every request. */
   model: env.CLAUDE_MODEL || "claude-sonnet-5-5",
   /**
@@ -68,9 +71,25 @@ export const config = {
     appAppleId: env.APPLE_APP_APPLE_ID ? Number(env.APPLE_APP_APPLE_ID) : undefined,
     /** "Production" or "Sandbox". A Production server also accepts Sandbox (TestFlight, App Review). */
     environment: (env.APPLE_APP_STORE_ENVIRONMENT ||
-      ((env.STAGE ?? "staging") === "production" ? "Production" : "Sandbox")) as "Production" | "Sandbox",
+      (stage === "production" ? "Production" : "Sandbox")) as "Production" | "Sandbox",
     issuerId: env.APPLE_APP_STORE_ISSUER_ID ?? "",
     keyId: env.APPLE_APP_STORE_KEY_ID ?? "",
+  },
+  /** The web app's origin. Stripe Checkout and the billing portal send people back here. */
+  siteUrl: (env.SITE_URL || (stage === "production" ? "https://lexaro.app" : "https://staging.lexaro.app")).replace(
+    /\/+$/,
+    ""
+  ),
+  /** Stripe web checkout. Missing prices (or secret key) disable it cleanly. */
+  stripe: {
+    priceIdMonthly: env.STRIPE_PRICE_ID_MONTHLY ?? "",
+    priceIdYearly: env.STRIPE_PRICE_ID_YEARLY ?? "",
+    /** Free-trial days on the yearly plan, for customers who never subscribed before. 0 turns it off. */
+    yearlyTrialDays: Math.floor(num("STRIPE_TRIAL_DAYS_YEARLY", 7)),
+    /** Stripe Tax: needs a registration and origin address set up in the Stripe Dashboard first. */
+    automaticTax: env.STRIPE_AUTOMATIC_TAX === "true",
+    /** Optional billing portal configuration (bpc_...); the Dashboard's default one otherwise. */
+    portalConfigurationId: env.STRIPE_PORTAL_CONFIGURATION_ID ?? "",
   },
 };
 

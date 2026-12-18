@@ -25,9 +25,9 @@ infra/     AWS CDK app: Cognito, DynamoDB, Secrets Manager, Lambda + Function UR
   |-------|------------------------------|----------------|------------------------------|------------|
   | Guest | signed out (per IP)          | $0.12 (~10)    | –                            | 8/min      |
   | Free  | signed in                    | $0.30 (~25)    | –                            | 20/min     |
-  | Pro   | active App Store subscription | $1.50 (~125)   | $12 (~1,000)                 | 40/min     |
+  | Pro   | active App Store or Stripe subscription | $1.50 (~125)   | $12 (~1,000)                 | 40/min     |
 
-  Pro is $8.99/month or $69.99/year on the App Store (yearly has a 1-week free trial). `GET /v1/plans` returns the allowances for paywall copy; `GET /v1/usage` returns the caller's plan with daily (and, for Pro, monthly) windows.
+  Pro is $6.99/month or $59.99/year on the web (Stripe) and $8.99/month or $69.99/year on the App Store. Yearly has a 1-week free trial in both. `GET /v1/plans` returns the allowances for paywall copy; `GET /v1/usage` returns the caller's plan with daily (and, for Pro, monthly) windows.
 - **Spend protection**: every model call reserves its worst-case cost against these budgets using atomic conditional writes, then settles to the actual cost:
   - a weekly budget shared by guests and free users (default $25), with a cap on the share all signed-out users can use (default 40%),
   - a separate weekly safety ceiling for Pro (default $500), so paying users are never blocked by free traffic,
@@ -36,6 +36,11 @@ infra/     AWS CDK app: Cognito, DynamoDB, Secrets Manager, Lambda + Function UR
   Requests are also rate limited per user or IP, output tokens are capped, and inputs are size-limited.
 - **Accounts** are optional and live in a Cognito user pool (email + password with emailed codes, plus optional Google). The frontend uses Amplify Auth with its own sign-in screens; the iOS app calls the Cognito API directly (`USER_PASSWORD_AUTH`). The API verifies Cognito access tokens. Signing in gives a bigger daily allowance, syncs your language pair, and is required to subscribe (so Pro follows the account to the web). `DELETE /v1/me` deletes a user's stored data before the client deletes the Cognito user.
 - **Subscriptions** (Pro) are bought in the iOS app with StoreKit 2. The app sends the signed transaction to `POST /v1/subscriptions/apple`; the API verifies it against Apple Root CA G3 with `@apple/app-store-server-library`, checks that the purchase's `appAccountToken` is the caller's Cognito `sub` and isn't owned by another account, then takes the truth from the App Store Server API (`getAllSubscriptionStatuses`). App Store Server Notifications V2 (`POST /v1/webhooks/apple`) keep it current (renewals, expiry, refunds). Entitlements are stored in DynamoDB, so the web shows Pro for accounts that subscribed on iOS.
+- **Web subscriptions** use Stripe Checkout:
+  - `POST /v1/billing/checkout` creates a session for the caller's Stripe customer (one per account). The website's `/pro` page embeds it; the iOS app opens the hosted page in Safari on the US storefront and comes back via `lexaro://checkout-success`.
+  - `POST /v1/billing/portal` opens Stripe's customer portal.
+  - Signed webhooks (`POST /v1/webhooks/stripe`) keep the stored subscription current, and `GET /v1/me` re-syncs it.
+  - An account's plan is the best of its App Store and Stripe entitlements. Deleting an account cancels its Stripe subscription and deletes the customer.
 
 ## Deploy
 
@@ -60,7 +65,7 @@ All deploys go through `infra/scripts/deploy.mjs`, which deploys the CDK stack a
 
    The Lambda re-reads the secret every 5 minutes, so changing a secret doesn't need a redeploy. If the secret's generator template changes, CloudFormation may regenerate the stored value. The script writes your values again after every deploy, but keep every key in your `.env` (or GitHub secrets) so none are lost.
 3. **CI**: `.github/workflows/infra-deploy.yml` runs the API tests and then the same script. A push to the `staging` branch that touches `backend/` or `infra/` deploys staging, and a push to `production` deploys production; "Run workflow" deploys either. Create GitHub Environments `staging` and `production` holding the same names as above, with secrets for the keys and variables for the rest; the workflow header lists them. Use `AWS_ROLE_ARN` for OIDC instead of access keys if you prefer.
-4. Deploy the frontend with these variables (see `frontend/.env.example`): `NEXT_PUBLIC_API_URL` set to the `ApiUrl` output without the trailing slash, plus `NEXT_PUBLIC_COGNITO_USER_POOL_ID` and `NEXT_PUBLIC_COGNITO_CLIENT_ID` from the `UserPoolId` and `UserPoolClientId` outputs.
+4. Deploy the frontend with these variables (see `frontend/.env.example`): `NEXT_PUBLIC_API_URL` set to the `ApiUrl` output without the trailing slash, plus `NEXT_PUBLIC_COGNITO_USER_POOL_ID` and `NEXT_PUBLIC_COGNITO_CLIENT_ID` from the `UserPoolId` and `UserPoolClientId` outputs, and `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` for web checkout.
 
 **Google sign-in (optional):** create an OAuth client in Google Cloud with the redirect URI `https://<AuthDomain>/oauth2/idpresponse`, put its secret in `GOOGLE_CLIENT_SECRET` in the app secret, then set `googleClientId` (and optionally `authDomainPrefix`) on the stage in `cdk.json` and redeploy. Set `NEXT_PUBLIC_COGNITO_DOMAIN` to the `AuthDomain` output. The frontend shows "Continue with Google" only when that variable is set.
 
@@ -70,6 +75,8 @@ All deploys go through `infra/scripts/deploy.mjs`, which deploys the CDK stack a
 3. Put the `.p8` contents in `APPLE_APP_STORE_PRIVATE_KEY` in the app secret (step 3 above; newlines may be written as `\n`).
 4. Set `APPLE_APP_APPLE_ID`, `APPLE_APP_STORE_ISSUER_ID` and `APPLE_APP_STORE_KEY_ID` in `infra/.env.<stage>` / GitHub variables (or `appleAppAppleId` (the numeric Apple ID from App Information; required for Production), `appleIssuerId`, `appleKeyId` on the stage in `cdk.json`). Optional: `appleBundleId` (default `com.lexaro.app`) and `appleEnvironment` (default `Production` on prod, `Sandbox` otherwise; a Production server also accepts sandbox purchases from TestFlight and App Review). Redeploy.
 5. Under App Information > App Store Server Notifications, set **both** the Production and Sandbox server URLs to the `AppleNotificationUrl` output, Version 2. Use "Request a Test Notification" to check the endpoint (the logs show `apple-notification` with type `TEST`).
+
+**Stripe (web checkout):** off until `STRIPE_SECRET_KEY` and both `STRIPE_PRICE_ID_*` are set. Checkout returns 503 and `/v1/plans` omits web prices. Products, the restricted key's permissions, the webhook and the publishable key are listed in [docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md#4-stripe).
 
 **Email:** Cognito's built-in email sender is limited to a small number of messages per day. Before launch, configure Amazon SES for the user pool's verification emails.
 

@@ -18,13 +18,13 @@ import {
   Skeleton,
   Typography,
 } from "@mui/material";
-import { DeleteOutline, Logout, OpenInNew } from "@mui/icons-material";
+import { DeleteOutline, Logout, ManageAccountsOutlined, WorkspacePremiumOutlined } from "@mui/icons-material";
 import { usePathname, useSearchParams } from "next/navigation";
 
-import { APP_STORE_URL } from "@/_lib/plans";
 import Link from "next/link";
 import type { UsageWindow } from "@/_lib/contract";
 import { apiDelete } from "@/_lib/api";
+import { createPortalSession } from "@/_lib/billing";
 import { deleteUser } from "aws-amplify/auth";
 import { useAuth } from "@/_contexts/AuthContext";
 import { useI18n } from "@/_i18n/I18nContext";
@@ -71,9 +71,11 @@ function UsageMeter({ label, window }: { label: string; window: UsageWindow }) {
   );
 }
 
-function PlanSummary() {
-  const { usage, entitlement } = useSettings();
+function PlanSummary({ onNavigate }: { onNavigate: () => void }) {
+  const { usage, entitlement, getToken } = useSettings();
+  const { showToast } = useToast();
   const { t, formatDate } = useI18n();
+  const [opening, setOpening] = useState(false);
   const plan = entitlement?.plan ?? usage?.plan ?? "free";
   const pro = plan === "pro";
   const expiresAt = pro ? entitlement?.expiresAt : undefined;
@@ -105,18 +107,42 @@ function PlanSummary() {
       {renewal && <Typography sx={{ fontSize: "0.75rem", color: "text.secondary", mt: 0.5 }}>{renewal}</Typography>}
       {usage?.daily && <UsageMeter label={t("usage.today")} window={usage.daily} />}
       {pro && usage?.monthly && <UsageMeter label={t("usage.thisMonth")} window={usage.monthly} />}
-      {!pro && APP_STORE_URL && (
+      {!pro && (
         <Button
-          component="a"
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          component={Link}
+          href="/pro"
+          onClick={onNavigate}
           size="small"
-          endIcon={<OpenInNew sx={{ fontSize: "14px !important" }} />}
+          startIcon={<WorkspacePremiumOutlined sx={{ fontSize: "16px !important" }} />}
           sx={{ mt: 1, ml: -0.75, px: 0.75, fontSize: "0.8125rem" }}
         >
           {t("plan.getPro")}
         </Button>
+      )}
+      {pro && entitlement?.source === "stripe" && (
+        <Button
+          size="small"
+          disabled={opening}
+          onClick={async () => {
+            setOpening(true);
+            try {
+              const { url } = await createPortalSession(await getToken(), window.location.href);
+              window.location.assign(url);
+            } catch {
+              showToast(t("pro.portalFailed"), "error");
+              setOpening(false);
+            }
+          }}
+          startIcon={
+            opening ? <CircularProgress size={14} color="inherit" /> : <ManageAccountsOutlined sx={{ fontSize: "16px !important" }} />
+          }
+          sx={{ mt: 1, ml: -0.75, px: 0.75, fontSize: "0.8125rem" }}
+        >
+          {t("plan.manage")}
+        </Button>
+      )}
+      {pro && entitlement?.source === "app_store" && (
+        <Typography sx={{ fontSize: "0.75rem", color: "text.secondary", mt: 1 }}>{t("plan.billedByApple")}</Typography>
       )}
     </Box>
   );
@@ -159,7 +185,9 @@ function DeleteAccountDialog({ open, onClose }: { open: boolean; onClose: () => 
       <DialogContent>
         <DialogContentText sx={{ fontSize: "0.9375rem" }}>{t("account.deleteBody")}</DialogContentText>
         {entitlement?.plan === "pro" && (
-          <DialogContentText sx={{ fontSize: "0.9375rem", mt: 1.5 }}>{t("account.deletePro")}</DialogContentText>
+          <DialogContentText sx={{ fontSize: "0.9375rem", mt: 1.5 }}>
+            {entitlement.source === "stripe" ? t("account.deleteProStripe") : t("account.deletePro")}
+          </DialogContentText>
         )}
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2.5 }}>
@@ -258,7 +286,7 @@ export default function AccountButton() {
           </Typography>
         </Box>
         <Divider sx={{ my: 0.5 }} />
-        <PlanSummary />
+        <PlanSummary onNavigate={() => setAnchor(null)} />
         <Divider sx={{ my: 0.5 }} />
         <MenuItem
           onClick={async () => {

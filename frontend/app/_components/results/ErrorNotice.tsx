@@ -1,6 +1,6 @@
 "use client";
 
-import { APP_STORE_URL, usePlans } from "@/_lib/plans";
+import { usePlans } from "@/_lib/plans";
 import { Alert, Box, Button } from "@mui/material";
 
 import type { ClientErrorCode } from "@/_lib/api";
@@ -40,11 +40,10 @@ export default function ErrorNotice({ error, onRetry }: Props) {
   const daily = error.code === "DAILY_LIMIT";
   const monthly = error.code === "MONTHLY_LIMIT";
   const limited = daily || monthly;
-  // Signed-in Free users who run out are told about Pro (sold in the iOS app only, for now).
+  // Signed-in Free users who run out are told about Pro.
   const upsell = daily && plan === "free";
   const plans = usePlans(upsell);
   const showSignIn = daily && signedOut;
-  const showApp = upsell && !!APP_STORE_URL;
   const retryable = !limited && error.code !== "BAD_REQUEST" && error.code !== "CONFLICT" && !!onRetry;
 
   let lines: string[];
@@ -74,17 +73,9 @@ export default function ErrorNotice({ error, onRetry }: Props) {
           <Button component={Link} href={signInHref} size="small" variant="contained">
             {t("common.signIn")}
           </Button>
-        ) : showApp ? (
-          <Button
-            component="a"
-            href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            size="small"
-            variant="contained"
-            sx={{ whiteSpace: "nowrap" }}
-          >
-            {t("error.getIosApp")}
+        ) : upsell ? (
+          <Button component={Link} href="/pro" size="small" variant="contained" sx={{ whiteSpace: "nowrap" }}>
+            {t("error.getPro")}
           </Button>
         ) : retryable ? (
           <Button size="small" color="inherit" onClick={onRetry}>

@@ -22,6 +22,10 @@ export const LAMBDA_ENV_KEYS = [
   "RATE_LIMIT_PRO_PER_MINUTE",
   "STRIPE_PRICE_ID_MONTHLY",
   "STRIPE_PRICE_ID_YEARLY",
+  "STRIPE_TRIAL_DAYS_YEARLY",
+  "STRIPE_AUTOMATIC_TAX",
+  "STRIPE_PORTAL_CONFIGURATION_ID",
+  "SITE_URL",
 ] as const;
 
 const value = (env: NodeJS.ProcessEnv, name: string) => {

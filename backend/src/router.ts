@@ -1,13 +1,23 @@
 import type {
   AppleVerifyResponse,
+  CheckoutResponse,
   DeleteMeResponse,
   MeResponse,
   PlansResponse,
+  PortalResponse,
   ProfileResponse,
 } from "./contract";
 import { AppError, toAppError } from "./errors";
 import type { HttpRequest, Responder } from "./http";
-import { appleNotificationSchema, appleVerifySchema, parse, parseJsonBody, profileSchema } from "./validation";
+import {
+  appleNotificationSchema,
+  appleVerifySchema,
+  checkoutSchema,
+  parse,
+  parseJsonBody,
+  portalSchema,
+  profileSchema,
+} from "./validation";
 import { authenticate, requireUser } from "./auth";
 import { deleteEntitlement, getEntitlement, handleAppleNotification, verifyApplePurchase } from "./entitlement";
 import { deleteProfile, getProfile, saveProfile } from "./profile";
@@ -16,20 +26,38 @@ import { handleAsk, handleLookup } from "./generate";
 
 import { config } from "./config";
 import { getAppleGateway } from "./apple";
+import { createCheckout, createPortal, deleteStripeData, getWebPrices, handleStripeWebhook, refreshStripe } from "./billing";
+import { getStripeGateway } from "./stripe";
 
 type Handler = (req: HttpRequest, res: Responder) => Promise<void>;
 
+/** For calls where Stripe is optional: a secrets outage mustn't break /me, /plans or deletion. */
+const optionalStripe = () =>
+  getStripeGateway().catch((error) => {
+    console.warn("Stripe is unavailable", error);
+    return null;
+  });
+
 const getMe: Handler = async (req, res) => {
   const { userId } = await requireUser(req);
+  // Web subscribers: re-read Stripe, so Pro shows right after checkout even if the webhook is late.
+  await refreshStripe(userId, await optionalStripe());
   const [profile, entitlement] = await Promise.all([getProfile(userId), getEntitlement(userId)]);
   const body: MeResponse = { userId, profile, entitlement };
   await res.json(200, body);
 };
 
-/** Deletes the user's stored data; the client then deletes the Cognito user itself. */
+/**
+ * Deletes the user's stored data and cancels any Stripe subscription (App Store subscriptions
+ * can only be cancelled by the user); the client then deletes the Cognito user itself.
+ */
 const deleteMe: Handler = async (req, res) => {
   const { userId } = await requireUser(req);
-  await Promise.all([deleteProfile(userId), deleteEntitlement(userId)]);
+  await Promise.all([
+    deleteProfile(userId),
+    deleteEntitlement(userId),
+    deleteStripeData(userId, await optionalStripe()),
+  ]);
   console.info(JSON.stringify({ msg: "delete-me", userId }));
   const body: DeleteMeResponse = { deleted: true };
   await res.json(200, body);
@@ -48,8 +76,29 @@ const usage: Handler = async (req, res) => {
 };
 
 const plans: Handler = async (_req, res) => {
-  const body: PlansResponse = getPlans();
+  const web = await getWebPrices(await optionalStripe());
+  const body: PlansResponse = { ...getPlans(), ...(web ? { web } : {}) };
   await res.json(200, body);
+};
+
+const checkout: Handler = async (req, res) => {
+  const { userId } = await requireUser(req);
+  const request = parse(checkoutSchema, parseJsonBody(req.body));
+  const body: CheckoutResponse = await createCheckout(userId, request, await getStripeGateway());
+  await res.json(200, body);
+};
+
+const portal: Handler = async (req, res) => {
+  const { userId } = await requireUser(req);
+  const { returnUrl } = parse(portalSchema, parseJsonBody(req.body));
+  const body: PortalResponse = { url: await createPortal(userId, returnUrl, await getStripeGateway()) };
+  await res.json(200, body);
+};
+
+/** Stripe webhook. No auth: verified by the Stripe-Signature header over the raw body. */
+const stripeWebhook: Handler = async (req, res) => {
+  const outcome = await handleStripeWebhook(req.body, req.headers["stripe-signature"], await getStripeGateway());
+  await res.json(200, { received: true, outcome });
 };
 
 const verifyApple: Handler = async (req, res) => {
@@ -76,16 +125,21 @@ const routes: Record<string, Handler> = {
   "GET /v1/plans": plans,
   "POST /v1/subscriptions/apple": verifyApple,
   "POST /v1/webhooks/apple": appleWebhook,
+  "POST /v1/billing/checkout": checkout,
+  "POST /v1/billing/portal": portal,
+  "POST /v1/webhooks/stripe": stripeWebhook,
   "POST /v1/lookup": handleLookup,
   "POST /v1/ask": handleAsk,
 };
 
 export const route = async (req: HttpRequest, res: Responder) => {
   try {
-    if (Buffer.byteLength(req.body) > config.maxBodyBytes) {
+    const path = req.path.replace(/\/+$/, "") || "/";
+    // Provider webhooks carry whole objects (Stripe events can exceed the API's usual cap).
+    const maxBytes = path.startsWith("/v1/webhooks/") ? config.maxWebhookBodyBytes : config.maxBodyBytes;
+    if (Buffer.byteLength(req.body) > maxBytes) {
       throw new AppError("BAD_REQUEST", "Request body is too large", 413);
     }
-    const path = req.path.replace(/\/+$/, "") || "/";
     const handler = routes[`${req.method} ${path}`];
     if (!handler) throw new AppError("NOT_FOUND", "Not found");
     await handler(req, res);

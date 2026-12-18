@@ -192,6 +192,8 @@ export class LexaroStack extends Stack {
         COGNITO_USER_POOL_ID: userPool.userPoolId,
         COGNITO_CLIENT_ID: userPoolClient.userPoolClientId,
         ALLOWED_ORIGINS: config.allowedOrigins.join(","),
+        // Stripe Checkout and the billing portal return to the web app (first allowed origin).
+        SITE_URL: config.allowedOrigins[0]!,
         APPLE_BUNDLE_ID: config.appleBundleId ?? "com.lexaro.app",
         APPLE_APP_STORE_ENVIRONMENT: config.appleEnvironment ?? (isProd ? "Production" : "Sandbox"),
         ...(config.appleAppAppleId ? { APPLE_APP_APPLE_ID: config.appleAppAppleId } : {}),
@@ -253,6 +255,11 @@ export class LexaroStack extends Stack {
       value: `${url.url}v1/webhooks/apple`,
       description:
         "Paste into App Store Connect > App Information > App Store Server Notifications (Version 2), for both Production and Sandbox",
+    });
+    new CfnOutput(this, "StripeWebhookUrl", {
+      value: `${url.url}v1/webhooks/stripe`,
+      description:
+        "Stripe Dashboard > Developers > Webhooks: add this endpoint (test mode on staging), then put its signing secret in STRIPE_WEBHOOK_SECRET",
     });
     new CfnOutput(this, "UserPoolId", {
       value: userPool.userPoolId,

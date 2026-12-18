@@ -15,7 +15,7 @@
 #   ANTHROPIC_API_KEY
 #   APPLE_APP_STORE_PRIVATE_KEY                App Store Connect In-App Purchase key (.p8 contents)
 #   GOOGLE_CLIENT_SECRET                       optional, with GOOGLE_CLIENT_ID
-#   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET   optional
+#   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET   web checkout (restricted key; webhook signing secret)
 #   Empty/missing secrets leave the stored value unchanged.
 #
 # Variables
@@ -25,7 +25,8 @@
 #   RESERVED_CONCURRENCY
 #   APPLE_BUNDLE_ID, APPLE_APP_APPLE_ID, APPLE_APP_STORE_ENVIRONMENT, APPLE_APP_STORE_ISSUER_ID,
 #   APPLE_APP_STORE_KEY_ID
-#   CLAUDE_MODEL, LIMIT_* / RATE_LIMIT_* / SEARCH_COST_USD, STRIPE_PRICE_ID_MONTHLY, STRIPE_PRICE_ID_YEARLY
+#   CLAUDE_MODEL, LIMIT_* / RATE_LIMIT_* / SEARCH_COST_USD, STRIPE_PRICE_ID_MONTHLY, STRIPE_PRICE_ID_YEARLY,
+#   STRIPE_TRIAL_DAYS_YEARLY, STRIPE_AUTOMATIC_TAX, STRIPE_PORTAL_CONFIGURATION_ID, SITE_URL
 #   Unset variables fall back to infra/cdk.json and the backend defaults.
 
 name: Infra Deploy
@@ -159,6 +160,10 @@ jobs:
           RATE_LIMIT_PRO_PER_MINUTE: ${{ vars.RATE_LIMIT_PRO_PER_MINUTE }}
           STRIPE_PRICE_ID_MONTHLY: ${{ vars.STRIPE_PRICE_ID_MONTHLY }}
           STRIPE_PRICE_ID_YEARLY: ${{ vars.STRIPE_PRICE_ID_YEARLY }}
+          STRIPE_TRIAL_DAYS_YEARLY: ${{ vars.STRIPE_TRIAL_DAYS_YEARLY }}
+          STRIPE_AUTOMATIC_TAX: ${{ vars.STRIPE_AUTOMATIC_TAX }}
+          STRIPE_PORTAL_CONFIGURATION_ID: ${{ vars.STRIPE_PORTAL_CONFIGURATION_ID }}
+          SITE_URL: ${{ vars.SITE_URL }}
           # Secrets (merged into lexaro/<stage>/app)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
@@ -193,7 +198,12 @@ jobs:
           print(f"NEXT_PUBLIC_COGNITO_CLIENT_ID={outputs.get('UserPoolClientId', '')}")
           print(f"NEXT_PUBLIC_COGNITO_DOMAIN={outputs.get('AuthDomain', '')}")
           print(f"NEXT_PUBLIC_ENVIRONMENT={stage}")
+          print(f"NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_{'live' if stage == 'production' else 'test'}_...  (from the Stripe Dashboard)")
           print("```")
+          if outputs.get("StripeWebhookUrl"):
+              mode = "live" if stage == "production" else "test"
+              print()
+              print(f"Stripe ({mode} mode) > Developers > Webhooks endpoint: `{outputs['StripeWebhookUrl']}`")
           if outputs.get("AppleNotificationUrl"):
               which = "Production" if stage == "production" else "Sandbox"
               print()

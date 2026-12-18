@@ -175,6 +175,43 @@ final class SettingsStore {
         await refreshUsage()
     }
 
+    /// After web checkout: polls GET /v1/me for up to `timeout` seconds, since Stripe's webhook
+    /// can arrive a moment after the browser returns. True once the account is Pro.
+    func waitForPro(timeout: TimeInterval = 20) async -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while true {
+            if auth.isSignedIn, let me: MeResponse = try? await APIClient.shared.get("/v1/me") {
+                entitlement = me.entitlement
+            }
+            if isPro {
+                await refreshUsage()
+                return true
+            }
+            if Date() >= deadline || Task.isCancelled { return false }
+            try? await Task.sleep(for: .seconds(1))
+        }
+    }
+
+    /// Stripe Checkout for web subscriptions, opened in Safari.
+    func createCheckoutURL(interval: String) async throws -> URL {
+        let response: CheckoutResponse = try await APIClient.shared.post(
+            "/v1/billing/checkout", body: CheckoutRequest(interval: interval)
+        )
+        guard let raw = response.url, let url = URL(string: raw) else {
+            throw APIError(status: 200, code: .internalError, message: "Unexpected response from the service.")
+        }
+        return url
+    }
+
+    /// Stripe's customer portal, for subscriptions bought through web checkout.
+    func createPortalURL() async throws -> URL {
+        let response: PortalResponse = try await APIClient.shared.post("/v1/billing/portal", body: PortalRequest(returnUrl: nil))
+        guard let url = URL(string: response.url) else {
+            throw APIError(status: 200, code: .internalError, message: "Unexpected response from the service.")
+        }
+        return url
+    }
+
     func refreshUsage() async {
         do {
             usage = try await APIClient.shared.get("/v1/usage", as: UsageResponse.self)

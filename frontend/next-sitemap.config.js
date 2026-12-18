@@ -9,5 +9,5 @@ module.exports = {
   generateIndexSitemap: true,
   changefreq: "daily",
   priority: 0.7,
-  exclude: ["/settings", "/sign-in*", "/sign-up*"],
+  exclude: ["/settings", "/sign-in*", "/sign-up*", "/checkout/*"],
 };

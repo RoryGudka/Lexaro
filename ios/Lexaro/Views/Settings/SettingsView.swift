@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(StoreManager.self) private var store
     @Environment(LocalizationManager.self) private var localization
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
 
     @State private var showAuth = false
     @State private var showPaywall = false
@@ -14,6 +15,7 @@ struct SettingsView: View {
     @State private var confirmingDelete = false
     @State private var deleting = false
     @State private var errorMessage: String?
+    @State private var openingPortal = false
 
     var body: some View {
         let locale = localization.locale
@@ -105,7 +107,9 @@ struct SettingsView: View {
                         }
                         .disabled(deleting)
                     } footer: {
-                        Text(settings.isPro ? L("account.delete.footerPro") : L("account.delete.footer"))
+                        Text(!settings.isPro ? L("account.delete.footer")
+                             : settings.entitlement?.isStripe == true ? L("account.delete.footerProStripe")
+                             : L("account.delete.footerPro"))
                     }
                 }
             }
@@ -222,8 +226,9 @@ struct SettingsView: View {
                         .foregroundStyle(Theme.inkSecondary)
                 }
                 Button(L("paywall.manage")) {
-                    Task { await store.showManageSubscriptions() }
+                    Task { await manageSubscription() }
                 }
+                .disabled(openingPortal)
             } else {
                 Button {
                     showPaywall = true
@@ -234,6 +239,22 @@ struct SettingsView: View {
             }
         } header: {
             Text(L("plan.title"))
+        }
+    }
+
+    /// Stripe subscriptions are managed in Stripe's customer portal; App Store ones in Apple's sheet.
+    private func manageSubscription() async {
+        guard settings.entitlement?.isStripe == true else {
+            await store.showManageSubscriptions()
+            return
+        }
+        openingPortal = true
+        defer { openingPortal = false }
+        do {
+            let url = try await settings.createPortalURL()
+            openURL(url)
+        } catch {
+            errorMessage = L("paywall.web.portalFailed")
         }
     }
 

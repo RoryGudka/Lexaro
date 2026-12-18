@@ -25,6 +25,8 @@ interface SettingsContextValue {
   refreshUsage: () => Promise<void>;
   /** The signed-in user's plan (from GET /v1/me); null when signed out or not loaded. */
   entitlement: Entitlement | null;
+  /** Re-reads the plan (after checkout or returning from the billing portal). Null on failure. */
+  refreshAccount: () => Promise<Entitlement | null>;
 }
 
 const DEFAULT_PROFILE: Profile = { nativeLanguage: "English", targetLanguage: "Japanese" };
@@ -149,6 +151,18 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [getToken]);
 
+  const refreshAccount = useCallback(async () => {
+    if (!signedInRef.current) return null;
+    try {
+      const me = await apiGet<MeResponse>("/v1/me", { token: await getToken() });
+      setEntitlement(me.entitlement ?? null);
+      return me.entitlement ?? null;
+    } catch (error) {
+      console.warn("Couldn't refresh the plan", error);
+      return null;
+    }
+  }, [getToken]);
+
   const value = useMemo(
     () => ({
       profile,
@@ -161,8 +175,21 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
       usage,
       refreshUsage,
       entitlement,
+      refreshAccount,
     }),
-    [profile, ready, onboarded, authState, updateProfile, swapLanguages, getToken, usage, refreshUsage, entitlement]
+    [
+      profile,
+      ready,
+      onboarded,
+      authState,
+      updateProfile,
+      swapLanguages,
+      getToken,
+      usage,
+      refreshUsage,
+      entitlement,
+      refreshAccount,
+    ]
   );
 
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;

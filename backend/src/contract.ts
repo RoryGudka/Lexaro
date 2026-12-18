@@ -15,12 +15,17 @@ export interface Profile {
 /** Guest = signed out (per IP), free = signed in, pro = active subscription. */
 export type Plan = "guest" | "free" | "pro";
 
+export type BillingInterval = "month" | "year";
+
 export interface Entitlement {
   /** "free" or "pro" for signed-in users. */
   plan: Plan;
-  /** Set when plan === "pro". */
-  source?: "app_store";
+  /** Set when plan === "pro": where the subscription is billed (and managed). */
+  source?: "app_store" | "stripe";
+  /** App Store product id, or Stripe price id. */
   productId?: string;
+  /** Billing period of the subscription. */
+  interval?: BillingInterval;
   /** ISO; end of the current paid period. */
   expiresAt?: string;
   /** False when the user turned off auto-renew (still Pro until expiresAt). */
@@ -60,11 +65,43 @@ export interface UsageResponse {
   monthly?: UsageWindow;
 }
 
+export interface WebPrice {
+  /** In the currency's smallest unit, e.g. 699 = $6.99. */
+  amount: number;
+  /** ISO 4217, lower case, e.g. "usd". */
+  currency: string;
+}
+
 /** GET /v1/plans (no auth): allowances for paywall copy. */
 export interface PlansResponse {
   guest: { dailySearches: number };
   free: { dailySearches: number };
   pro: { dailySearches: number; monthlySearches: number };
+  /** Stripe web checkout prices; absent when web checkout isn't available. */
+  web?: { monthly: WebPrice; yearly: WebPrice; yearlyTrialDays: number };
+}
+
+/** POST /v1/billing/checkout (signed in): starts Stripe Checkout for Pro. */
+export interface CheckoutRequest {
+  interval: BillingInterval;
+  /** "embedded" (default, web: Stripe.js mounts it) or "hosted" (iOS: opened in Safari). */
+  uiMode?: "embedded" | "hosted";
+}
+
+/** Embedded: clientSecret. Hosted: url. 409 CONFLICT when the account already has Pro. */
+export interface CheckoutResponse {
+  clientSecret?: string;
+  url?: string;
+}
+
+/** POST /v1/billing/portal (signed in): a Stripe billing portal session for web subscribers. */
+export interface PortalRequest {
+  /** Where "Return to Lexaro" goes; must be on the web app's origin. Defaults to the site. */
+  returnUrl?: string;
+}
+
+export interface PortalResponse {
+  url: string;
 }
 
 /** POST /v1/subscriptions/apple (signed in) */
@@ -187,7 +224,7 @@ export type ErrorCode =
   | "BAD_REQUEST"
   | "UNAUTHORIZED"
   | "NOT_FOUND"
-  /** 409: the purchase belongs to another account. */
+  /** 409: the purchase belongs to another account, or the account already has Pro (checkout). */
   | "CONFLICT"
   | "DAILY_LIMIT"
   /** 429: Pro's calendar-month allowance is used up. */

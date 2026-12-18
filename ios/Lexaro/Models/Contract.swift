@@ -24,14 +24,20 @@ enum Plan: String, Codable, Sendable {
 
 struct Entitlement: Codable, Equatable, Sendable {
     var plan: Plan
+    /// "app_store" or "stripe" (bought on the web or through web checkout from this app).
     var source: String?
     var productId: String?
+    /// "month" or "year".
+    var interval: String?
     /// ISO 8601; end of the current paid period.
     var expiresAt: String?
     /// False when auto-renew is off (still Pro until `expiresAt`).
     var willRenew: Bool?
 
     var expiresDate: Date? { expiresAt.flatMap(ISODate.parse) }
+
+    /// Billed through Stripe: managed in the Stripe customer portal, not in Apple's settings.
+    var isStripe: Bool { source == "stripe" }
 }
 
 /// GET /v1/me
@@ -82,9 +88,23 @@ struct PlansResponse: Decodable, Equatable, Sendable {
         var monthlySearches: Int
     }
 
+    /// Stripe price in minor units (cents; whole units for zero-decimal currencies like JPY).
+    struct WebPrice: Decodable, Equatable, Sendable {
+        var amount: Int
+        var currency: String
+    }
+
+    /// Web checkout prices; absent when the server has no Stripe configuration.
+    struct Web: Decodable, Equatable, Sendable {
+        var monthly: WebPrice
+        var yearly: WebPrice
+        var yearlyTrialDays: Int
+    }
+
     var guest: Daily
     var free: Daily
     var pro: Pro
+    var web: Web? = nil
 
     /// Used until /v1/plans has loaded (spec section 1).
     static let fallback = PlansResponse(
@@ -92,6 +112,27 @@ struct PlansResponse: Decodable, Equatable, Sendable {
         free: Daily(dailySearches: 25),
         pro: Pro(dailySearches: 125, monthlySearches: 1000)
     )
+}
+
+/// POST /v1/billing/checkout. The app uses Stripe's hosted page, opened in Safari.
+struct CheckoutRequest: Encodable, Sendable {
+    /// "month" or "year".
+    var interval: String
+    var uiMode = "hosted"
+}
+
+struct CheckoutResponse: Decodable, Sendable {
+    var url: String?
+    var clientSecret: String?
+}
+
+/// POST /v1/billing/portal
+struct PortalRequest: Encodable, Sendable {
+    var returnUrl: String?
+}
+
+struct PortalResponse: Decodable, Sendable {
+    var url: String
 }
 
 /// POST /v1/subscriptions/apple

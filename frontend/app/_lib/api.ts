@@ -108,3 +108,6 @@ export const apiPut = <T>(path: string, options?: RequestOptions) =>
 
 export const apiDelete = <T>(path: string, options?: RequestOptions) =>
   request<T>("DELETE", path, options);
+
+export const apiPost = <T>(path: string, options?: RequestOptions) =>
+  request<T>("POST", path, options);

@@ -72,6 +72,12 @@ targets:
           - vi
           - id
         CFBundleAllowMixedLocalizations: true
+        # lexaro://checkout-success and lexaro://checkout-cancel: lexaro.app's Stripe checkout
+        # return pages hand control back to the app after web checkout in Safari.
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes:
+              - lexaro
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.education
         UILaunchScreen:
